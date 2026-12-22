@@ -1,8 +1,8 @@
-# Java Network Protocols study
+# Java Network Programming study
 
-Code for the book *Java Network Protocols* (volume 2; volume 1 is [java-security-study](https://github.com/bytemania/java-security-study)). Java 25, Gradle 9 (Kotlin DSL), Bouncy Castle 1.87 (`bcprov`, `bcpkix`, `bcutil`, `bctls`, `bcpg`, `bcjmail`), JUnit 5, AssertJ.
+Code for the book *Java Network Programming* (volume 2 of 3; volume 1 is [java-security-study](https://github.com/bytemania/java-security-study)). Java 25, Gradle 9 (Kotlin DSL), Bouncy Castle 1.87 (`bcprov`, `bcpkix`, `bcutil`, `bctls`, `bcpg`, `bcjmail`), JUnit 5, AssertJ.
 
-Notes (LaTeX): [java-network-protocols-notes](https://github.com/bytemania/java-network-protocols-notes). One module is added per chapter as it is finished.
+Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapter as it is finished.
 
 ## Layout
 
@@ -13,6 +13,8 @@ Notes (LaTeX): [java-network-protocols-notes](https://github.com/bytemania/java-
       scripts/                   shell demos for netcat, lsof/netstat, concurrency, and limits
     chapter02-addressing/        Chapter 2: Network Addressing (package com.net.ch2)
       scripts/                   shell demos for dual-stack bind, resolver cache TTL, and ephemeral ports
+    chapter03-tcp/               Chapter 3: TCP Sockets in Depth (package com.net.ch3)
+      scripts/                   shell demos for tcpdump decoding and TCP states
 
 ## Commands
 
@@ -33,6 +35,7 @@ Shell demos:
     ./chapter02-addressing/scripts/demo-bind-families.sh
     ./chapter02-addressing/scripts/demo-resolver-cache.sh
     ./chapter02-addressing/scripts/demo-ephemeral-ports.sh
+    ./chapter03-tcp/scripts/demo-tcp-segment.sh
 
 Chapter 1 programs use the loopback address only.
 

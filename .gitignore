@@ -28,3 +28,6 @@ CLAUDE.local.md
 
 # Book PDF (not for redistribution)
 *.pdf
+
+# Generated packet captures
+*.pcap

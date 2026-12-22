@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Code repo for the book *Java Network Protocols* (LaTeX notes in `../tex/java_network_protocols`). Same technology and layout as `../security` (volume 1).
+Code repo for the book *Java Network Programming* (LaTeX notes in `../tex/java_network_programming`, volume 2 of 3). Same technology and layout as `../security` (volume 1).
 
 ## Commands
 
@@ -34,3 +34,4 @@ There is no separate lint task; `javac` runs with `-Xlint:all`.
 
 - `chapter01-network`: Chapter 1 — Getting Started with Network Programming (`com.net.ch1`, 7 classes, 4 demo scripts, JUnit 5 tests).
 - `chapter02-addressing`: Chapter 2 — Network Addressing (`com.net.ch2`, 11 classes, 3 demo scripts, JUnit 5 + AssertJ tests).
+- `chapter03-tcp`: Chapter 3 — TCP Sockets in Depth (`com.net.ch3`, in progress: `TcpSegment`).

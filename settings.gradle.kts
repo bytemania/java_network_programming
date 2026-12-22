@@ -11,8 +11,9 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "java-network-protocols-study"
+rootProject.name = "java_network_programming"
 
 // One module per book chapter.
 include("chapter01-network")
 include("chapter02-addressing")
+include("chapter03-tcp")
