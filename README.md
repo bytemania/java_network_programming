@@ -36,6 +36,19 @@ Shell demos:
     ./chapter02-addressing/scripts/demo-resolver-cache.sh
     ./chapter02-addressing/scripts/demo-ephemeral-ports.sh
     ./chapter03-tcp/scripts/demo-tcp-segment.sh
+    ./chapter03-tcp/scripts/demo-tcp-states.sh
+    ./chapter03-tcp/scripts/demo-reset-cases.sh
+    ./chapter03-tcp/scripts/demo-socket-lifecycle.sh
+    ./chapter03-tcp/scripts/demo-backlog-fill.sh
+    ./chapter03-tcp/scripts/demo-deadline.sh
+    ./chapter03-tcp/scripts/demo-socket-defaults.sh
+    ./chapter03-tcp/scripts/demo-nagle-delay.sh
+    ./chapter03-tcp/scripts/demo-keepalive-heartbeat.sh
+    ./chapter03-tcp/scripts/demo-file-descriptors.sh
+    ./chapter03-tcp/scripts/demo-heartbeat-server.sh
+    ./chapter03-tcp/scripts/demo-heartbeat-client.sh
+    ./chapter03-tcp/scripts/demo-syn-cookies.sh
+    ./chapter03-tcp/scripts/demo-reuse-address.sh
 
 Chapter 1 programs use the loopback address only.
 
