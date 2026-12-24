@@ -14,7 +14,9 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter02-addressing/        Chapter 2: Network Addressing (package com.net.ch2)
       scripts/                   shell demos for dual-stack bind, resolver cache TTL, and ephemeral ports
     chapter03-tcp/               Chapter 3: TCP Sockets in Depth (package com.net.ch3)
-      scripts/                   shell demos for tcpdump decoding and TCP states
+      scripts/                   shell demos for tcpdump decoding, TCP states, timeouts, options and heartbeats
+    chapter04-buffers/           Chapter 4: Buffers, Streams and Framing (package com.net.ch4)
+      scripts/                   shell demos for kernel buffers and the receive window
 
 ## Commands
 
@@ -49,6 +51,16 @@ Shell demos:
     ./chapter03-tcp/scripts/demo-heartbeat-client.sh
     ./chapter03-tcp/scripts/demo-syn-cookies.sh
     ./chapter03-tcp/scripts/demo-reuse-address.sh
+    ./chapter04-buffers/scripts/demo-window-fill.sh
+    ./chapter04-buffers/scripts/demo-write-deadline.sh
+    ./chapter04-buffers/scripts/demo-stream-stack.sh
+    ./chapter04-buffers/scripts/demo-partial-reads.sh
+    ./chapter04-buffers/scripts/demo-line-framing.sh
+    ./chapter04-buffers/scripts/demo-length-framing.sh
+    ./chapter04-buffers/scripts/demo-varints.sh
+    ./chapter04-buffers/scripts/demo-frame-decoder.sh
+    ./chapter04-buffers/scripts/demo-buffer-over-read.sh
+    ./chapter04-buffers/scripts/demo-zero-copy.sh
 
 Chapter 1 programs use the loopback address only.
 

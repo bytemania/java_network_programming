@@ -17,3 +17,4 @@ rootProject.name = "java_network_programming"
 include("chapter01-network")
 include("chapter02-addressing")
 include("chapter03-tcp")
+include("chapter04-buffers")

@@ -35,3 +35,4 @@ There is no separate lint task; `javac` runs with `-Xlint:all`.
 - `chapter01-network`: Chapter 1 — Getting Started with Network Programming (`com.net.ch1`, 7 classes, 4 demo scripts, JUnit 5 tests).
 - `chapter02-addressing`: Chapter 2 — Network Addressing (`com.net.ch2`, 11 classes, 3 demo scripts, JUnit 5 + AssertJ tests).
 - `chapter03-tcp`: Chapter 3 — TCP Sockets in Depth (`com.net.ch3`, 14 classes, 14 demo scripts, JUnit 5 + AssertJ tests).
+- `chapter04-buffers`: Chapter 4 — Buffers, Streams and Framing (`com.net.ch4`, in progress: `WindowFill`, `WriteDeadline`, `StreamStack`, `PartialReads`, `LineFraming`, `LengthFraming`, `Varints`, `FrameDecoder`, `BufferOverRead`, `ZeroCopy`).
