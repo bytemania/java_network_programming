@@ -16,6 +16,8 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter03-tcp/               Chapter 3: TCP Sockets in Depth (package com.net.ch3)
       scripts/                   shell demos for tcpdump decoding, TCP states, timeouts, options and heartbeats
     chapter04-buffers/           Chapter 4: Buffers, Streams and Framing (package com.net.ch4)
+    chapter05-nio/               Chapter 5: NIO Support for Networking (package com.net.ch5)
+    appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb)
       scripts/                   shell demos for kernel buffers and the receive window
 
 ## Commands
@@ -61,6 +63,23 @@ Shell demos:
     ./chapter04-buffers/scripts/demo-frame-decoder.sh
     ./chapter04-buffers/scripts/demo-buffer-over-read.sh
     ./chapter04-buffers/scripts/demo-zero-copy.sh
+    ./chapter04-buffers/scripts/demo-buffer-basics.sh
+    ./chapter04-buffers/scripts/demo-der-framing.sh
+    ./chapter05-nio/scripts/demo-non-blocking-io.sh
+    ./chapter05-nio/scripts/demo-connect-many.sh
+    ./chapter05-nio/scripts/demo-selector-keys.sh
+    ./chapter05-nio/scripts/demo-nio-echo-server.sh
+    ./chapter05-nio/scripts/demo-partial-writes.sh
+    ./chapter05-nio/scripts/demo-frame-clients.sh
+    ./chapter05-nio/scripts/demo-login-server.sh
+    ./chapter05-nio/scripts/demo-scatter-gather.sh
+    ./chapter05-nio/scripts/demo-async-echo.sh
+    ./chapter05-nio/scripts/demo-byte-orders.sh
+    ./chapter05-nio/scripts/demo-virtual-frame-server.sh
+    ./appendix/scripts/check-environment.sh
+    ./appendix/scripts/demo-socket-http-server.sh
+    ./appendix/scripts/demo-nio-http-server.sh
+    ./appendix/scripts/demo-http-probes.sh
 
 Chapter 1 programs use the loopback address only.
 
