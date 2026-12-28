@@ -65,7 +65,7 @@ class LoadTest {
             Load load = new Load(silent.getLocalPort(), 1, 50, 1);
             assertThat(load.lost()).isEqualTo(50);
             assertThat(System.nanoTime() - start).isGreaterThan(10_000_000_000L);
-            assertThat(load.percentile(100)).isZero();          // a lost message holds 0
+            assertThat(load.percentile(1)).isEqualTo(Double.POSITIVE_INFINITY);
         }
     }
 }

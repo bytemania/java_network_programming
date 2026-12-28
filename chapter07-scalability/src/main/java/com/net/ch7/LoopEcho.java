@@ -69,7 +69,7 @@ final class LoopEcho {
         if (client != null) {
             client.configureBlocking(false);
             client.setOption(StandardSocketOptions.TCP_NODELAY, true);
-            Selector loop = loops[next++ % loops.length];
+            Selector loop = loops[Math.floorMod(next++, loops.length)];
             client.register(loop, SelectionKey.OP_READ);
             loop.wakeup();                       // so that it sees the new key
         }

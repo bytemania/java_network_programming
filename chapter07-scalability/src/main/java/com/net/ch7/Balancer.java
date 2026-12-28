@@ -13,7 +13,7 @@ final class Balancer {
     static final class Backend {
         final int port;
         int open, total;                         // guarded by the balancer
-        long downUntil;
+        long downUntil = System.nanoTime();      // left out until then
 
         Backend(int port) {
             this.port = port;
@@ -64,13 +64,14 @@ final class Balancer {
 
     private synchronized Backend choose() {
         long now = System.nanoTime();
-        List<Backend> up = backends.stream().filter(b -> b.downUntil < now).toList();
+        List<Backend> up =
+                backends.stream().filter(b -> now - b.downUntil >= 0).toList();
         if (up.isEmpty()) {
             return null;
         }
         Backend b = leastConnections
                 ? up.stream().min(Comparator.comparingInt(x -> x.open)).get()
-                : up.get(next++ % up.size());
+                : up.get(Math.floorMod(next++, up.size()));
         b.open++;
         return b;
     }
