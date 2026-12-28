@@ -18,6 +18,7 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter04-buffers/           Chapter 4: Buffers, Streams and Framing (package com.net.ch4)
     chapter05-nio/               Chapter 5: NIO Support for Networking (package com.net.ch5)
     chapter06-clientserver/      Chapter 6: Client/Server Development and Pools (package com.net.ch6)
+    chapter07-scalability/       Chapter 7: Network Scalability (package com.net.ch7)
     appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb)
       scripts/                   shell demos for kernel buffers and the receive window
 
@@ -87,6 +88,20 @@ Shell demos:
     ./chapter06-clientserver/scripts/demo-async-pool.sh
     ./chapter06-clientserver/scripts/demo-clients.sh
     ./chapter06-clientserver/scripts/demo-graceful-stop.sh
+    ./chapter07-scalability/scripts/demo-blocking-echo.sh
+    ./chapter07-scalability/scripts/demo-loop-echo.sh
+    ./chapter07-scalability/scripts/demo-server.sh
+    ./chapter07-scalability/scripts/demo-many-connections.sh
+    ./chapter07-scalability/scripts/demo-open-or-closed.sh
+    ./chapter07-scalability/scripts/demo-knee.sh
+    ./chapter07-scalability/scripts/demo-compare-designs.sh
+    ./chapter07-scalability/scripts/demo-loop-scaling.sh
+    ./chapter07-scalability/scripts/demo-reuse-port.sh
+    ./chapter07-scalability/scripts/demo-burst.sh
+    ./chapter07-scalability/scripts/demo-ports-used-up.sh
+    ./chapter07-scalability/scripts/demo-balancer.sh
+    ./chapter07-scalability/scripts/demo-hash-ring.sh
+    ./chapter07-scalability/scripts/demo-retry-storm.sh
     ./appendix/scripts/check-environment.sh
     ./appendix/scripts/demo-socket-http-server.sh
     ./appendix/scripts/demo-nio-http-server.sh

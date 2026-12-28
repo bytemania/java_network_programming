@@ -1,0 +1,71 @@
+package com.net.ch7;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.util.Arrays;
+import java.util.Random;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.LockSupport;
+
+/** Sends messages at a chosen rate. Each message carries its planned start time. */
+final class Load {
+
+    private final long[] times;                  // in nanoseconds, one per answer
+    private final AtomicInteger answers = new AtomicInteger();
+
+    /** Sends rate messages per second, spread over the connections. */
+    Load(int port, int connections, int rate, int seconds) throws Exception {
+        times = new long[rate * seconds];
+        DataOutputStream[] out = new DataOutputStream[connections];
+        for (int i = 0; i < connections; i++) {
+            Socket s = new Socket(InetAddress.getLoopbackAddress(), port);
+            s.setTcpNoDelay(true);
+            s.setSoLinger(true, 0);              // leaves no TIME_WAIT behind
+            out[i] = new DataOutputStream(s.getOutputStream());
+            Thread.ofVirtual().start(() -> receive(s));
+        }
+
+        Random random = new Random(7);
+        double planned = System.nanoTime();
+        for (int i = 0; i < times.length; i++) {
+            planned -= Math.log(1 - random.nextDouble()) * 1e9 / rate;
+            while (System.nanoTime() < planned) {
+                LockSupport.parkNanos((long) planned - System.nanoTime());
+            }
+            out[i % connections].writeLong((long) planned);
+        }
+
+        long end = System.nanoTime() + 10_000_000_000L;
+        while (answers.get() < times.length && System.nanoTime() < end) {
+            Thread.sleep(10);
+        }
+        for (DataOutputStream o : out) {
+            o.close();
+        }
+        Arrays.sort(times);
+    }
+
+    private void receive(Socket s) {
+        try (s) {
+            DataInputStream in = new DataInputStream(s.getInputStream());
+            while (true) {
+                long planned = in.readLong();
+                times[answers.getAndIncrement()] = System.nanoTime() - planned;
+            }
+        } catch (IOException e) {
+            // closed after the last answer
+        }
+    }
+
+    int lost() {
+        return times.length - answers.get();
+    }
+
+    /** The time, in milliseconds, that p percent of the messages did not exceed. */
+    double percentile(double p) {
+        return times[(int) Math.ceil(times.length * p / 100) - 1] / 1e6;
+    }
+}
