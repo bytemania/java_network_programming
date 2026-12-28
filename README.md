@@ -17,6 +17,7 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
       scripts/                   shell demos for tcpdump decoding, TCP states, timeouts, options and heartbeats
     chapter04-buffers/           Chapter 4: Buffers, Streams and Framing (package com.net.ch4)
     chapter05-nio/               Chapter 5: NIO Support for Networking (package com.net.ch5)
+    chapter06-clientserver/      Chapter 6: Client/Server Development and Pools (package com.net.ch6)
     appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb)
       scripts/                   shell demos for kernel buffers and the receive window
 
@@ -76,6 +77,16 @@ Shell demos:
     ./chapter05-nio/scripts/demo-async-echo.sh
     ./chapter05-nio/scripts/demo-byte-orders.sh
     ./chapter05-nio/scripts/demo-virtual-frame-server.sh
+    ./chapter06-clientserver/scripts/demo-server-designs.sh
+    ./chapter06-clientserver/scripts/demo-pool-growth.sh
+    ./chapter06-clientserver/scripts/demo-pool-sizing.sh
+    ./chapter06-clientserver/scripts/demo-sync-pool.sh
+    ./chapter06-clientserver/scripts/demo-buffer-pool.sh
+    ./chapter06-clientserver/scripts/demo-async-server.sh
+    ./chapter06-clientserver/scripts/demo-overload.sh
+    ./chapter06-clientserver/scripts/demo-async-pool.sh
+    ./chapter06-clientserver/scripts/demo-clients.sh
+    ./chapter06-clientserver/scripts/demo-graceful-stop.sh
     ./appendix/scripts/check-environment.sh
     ./appendix/scripts/demo-socket-http-server.sh
     ./appendix/scripts/demo-nio-http-server.sh
