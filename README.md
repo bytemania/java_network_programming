@@ -19,6 +19,7 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter05-nio/               Chapter 5: NIO Support for Networking (package com.net.ch5)
     chapter06-clientserver/      Chapter 6: Client/Server Development and Pools (package com.net.ch6)
     chapter07-scalability/       Chapter 7: Network Scalability (package com.net.ch7)
+    chapter08-fairness/          Chapter 8: Fairness (package com.net.ch8)
     appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb)
       scripts/                   shell demos for kernel buffers and the receive window
 
@@ -102,6 +103,17 @@ Shell demos:
     ./chapter07-scalability/scripts/demo-balancer.sh
     ./chapter07-scalability/scripts/demo-hash-ring.sh
     ./chapter07-scalability/scripts/demo-retry-storm.sh
+    ./chapter08-fairness/scripts/demo-shares.sh
+    ./chapter08-fairness/scripts/demo-one-greedy.sh
+    ./chapter08-fairness/scripts/demo-deficit.sh
+    ./chapter08-fairness/scripts/demo-turn-loop.sh
+    ./chapter08-fairness/scripts/demo-bucket.sh
+    ./chapter08-fairness/scripts/demo-throttle.sh
+    ./chapter08-fairness/scripts/demo-lock-turns.sh
+    ./chapter08-fairness/scripts/demo-tcp-shares.sh
+    ./chapter08-fairness/scripts/demo-fair-server.sh
+    ./chapter08-fairness/scripts/demo-client-key.sh
+    ./chapter08-fairness/scripts/demo-puzzle.sh
     ./appendix/scripts/check-environment.sh
     ./appendix/scripts/demo-socket-http-server.sh
     ./appendix/scripts/demo-nio-http-server.sh
