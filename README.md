@@ -22,6 +22,7 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter08-fairness/          Chapter 8: Fairness (package com.net.ch8)
     chapter09-debugging/         Chapter 9: Debugging and Observing Network Programs (package com.net.ch9)
     chapter10-interop/           Chapter 10: Network Interoperability (package com.net.ch10)
+    chapter11-reliable/          Chapter 11: Reliable Requests (package com.net.ch11)
     appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb); Flight Recorder (package com.net.appd)
       scripts/                   shell demos for kernel buffers and the receive window
 
@@ -163,6 +164,19 @@ Shell demos:
     ./chapter10-interop/scripts/demo-serial-risk.sh
     ./chapter10-interop/scripts/demo-serial-bomb.sh
     ./chapter10-interop/scripts/demo-two-readers.sh
+    ./chapter11-reliable/scripts/demo-unknown-result.sh
+    ./chapter11-reliable/scripts/demo-three-ways.sh
+    ./chapter11-reliable/scripts/demo-fingerprint.sh
+    ./chapter11-reliable/scripts/demo-same-time.sh
+    ./chapter11-reliable/scripts/demo-crash-test.sh
+    ./chapter11-reliable/scripts/demo-force-cost.sh
+    ./chapter11-reliable/scripts/demo-outbox.sh
+    ./chapter11-reliable/scripts/demo-chain.sh
+    ./chapter11-reliable/scripts/demo-layers.sh
+    ./chapter11-reliable/scripts/demo-retry-budget.sh
+    ./chapter11-reliable/scripts/demo-breaker.sh
+    ./chapter11-reliable/scripts/demo-download.sh
+    ./chapter11-reliable/scripts/demo-storm.sh
     ./appendix/scripts/check-environment.sh
     ./appendix/scripts/demo-hang-report.sh
     ./appendix/scripts/demo-hang-forever.sh
