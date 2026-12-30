@@ -21,6 +21,7 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter07-scalability/       Chapter 7: Network Scalability (package com.net.ch7)
     chapter08-fairness/          Chapter 8: Fairness (package com.net.ch8)
     chapter09-debugging/         Chapter 9: Debugging and Observing Network Programs (package com.net.ch9)
+    chapter10-interop/           Chapter 10: Network Interoperability (package com.net.ch10)
     appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb); Flight Recorder (package com.net.appd)
       scripts/                   shell demos for kernel buffers and the receive window
 
@@ -139,6 +140,29 @@ Shell demos:
     ./chapter09-debugging/scripts/demo-request-event.sh
     ./chapter09-debugging/scripts/demo-jcmd.sh
     ./chapter09-debugging/scripts/demo-capture.sh
+    ./chapter10-interop/scripts/demo-numbers.sh
+    ./chapter10-interop/scripts/demo-big-id.sh
+    ./chapter10-interop/scripts/demo-padding.sh
+    ./chapter10-interop/scripts/demo-text-bytes.sh
+    ./chapter10-interop/scripts/demo-wrong-charset.sh
+    ./chapter10-interop/scripts/demo-split-text.sh
+    ./chapter10-interop/scripts/demo-inside-outside.sh
+    ./chapter10-interop/scripts/demo-modified-utf8.sh
+    ./chapter10-interop/scripts/demo-same-text.sh
+    ./chapter10-interop/scripts/demo-line-shop.sh
+    ./chapter10-interop/scripts/demo-number-text.sh
+    ./chapter10-interop/scripts/demo-binary-shop.sh
+    ./chapter10-interop/scripts/demo-cross-test.sh
+    ./chapter10-interop/scripts/demo-sizes.sh
+    ./chapter10-interop/scripts/demo-protobuf.sh
+    ./chapter10-interop/scripts/demo-signed-order.sh
+    ./chapter10-interop/scripts/demo-silent-change.sh
+    ./chapter10-interop/scripts/demo-fields.sh
+    ./chapter10-interop/scripts/demo-version-hello.sh
+    ./chapter10-interop/scripts/demo-serial-bytes.sh
+    ./chapter10-interop/scripts/demo-serial-risk.sh
+    ./chapter10-interop/scripts/demo-serial-bomb.sh
+    ./chapter10-interop/scripts/demo-two-readers.sh
     ./appendix/scripts/check-environment.sh
     ./appendix/scripts/demo-hang-report.sh
     ./appendix/scripts/demo-hang-forever.sh

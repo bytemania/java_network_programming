@@ -34,3 +34,4 @@ CLAUDE.local.md
 
 # recordings hold environment variables
 *.jfr
+__pycache__/

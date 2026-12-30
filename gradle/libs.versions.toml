@@ -4,6 +4,8 @@ java = "25"
 bouncycastle = "1.87"
 junit = "5.14.5"
 assertj = "3.27.3"
+protobuf = "4.37.1"
+protobuf-plugin = "0.10.1"
 
 [libraries]
 bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
@@ -15,7 +17,12 @@ bcjmail = { module = "org.bouncycastle:bcjmail-jdk18on", version.ref = "bouncyca
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+protobuf-java = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }
+protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf" }
 assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 
 [bundles]
 bouncycastle = ["bcprov", "bcpkix", "bcutil", "bctls", "bcpg", "bcjmail"]
+
+[plugins]
+protobuf = { id = "com.google.protobuf", version.ref = "protobuf-plugin" }

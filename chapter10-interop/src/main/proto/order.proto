@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "com.net.ch10.pb";
+option java_multiple_files = true;
+
+// The order of the tea shop. The numbers go over the wire, the names do not.
+message TeaOrder {
+  uint32 id = 1;
+  uint32 cents = 2;
+  uint32 quantity = 3;
+  string tea = 4;
+}
