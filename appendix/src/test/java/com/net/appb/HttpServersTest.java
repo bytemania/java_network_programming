@@ -118,7 +118,7 @@ class HttpServersTest {
     @ValueSource(strings = {"sockets", "nio"})
     void pipelinedFilesAreAnsweredInOrderAndIntact(String kind) throws Exception {
         Running r = start(kind);
-        try (AutoCloseable server = r.server()) {
+        try (AutoCloseable _ = r.server()) {
             String request = "GET /big.bin HTTP/1.1\r\nHost: a\r\n\r\n";
             String last = "GET /index.html HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n";
             byte[] all = exchange(r.port(), request + request + last);
@@ -174,7 +174,7 @@ class HttpServersTest {
     void aRefusedBodyIsStillAnsweredWhenTheClientSendsEverything(String kind) throws Exception {
         // RFC 9112, 9.6: without drain, the reset could destroy the 413 before it is read
         Running r = start(kind);
-        try (AutoCloseable server = r.server()) {
+        try (AutoCloseable _ = r.server()) {
             int answered = 0;
             try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
                 List<Future<String>> results = new ArrayList<>();
@@ -196,7 +196,7 @@ class HttpServersTest {
     @ValueSource(strings = {"sockets", "nio"})
     void connectionsAreReleasedAfterClientsLeave(String kind) throws Exception {
         Running r = start(kind);
-        try (AutoCloseable server = r.server()) {
+        try (AutoCloseable _ = r.server()) {
             try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
                 List<Future<Integer>> clients = new ArrayList<>();
                 for (int i = 0; i < 20; i++) {

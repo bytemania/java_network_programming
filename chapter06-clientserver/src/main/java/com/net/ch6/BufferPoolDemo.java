@@ -92,7 +92,11 @@ public class BufferPoolDemo {
             }
             CompletableFuture.allOf(clients.toArray(CompletableFuture[]::new)).get();
             BufferPool used = server.loops[0].buffers;
-            return new Idle(connections, used.lent(), used.total());
+            // ask on the loop's own thread: it sends an answer before it gives the buffer
+            // back, so another thread could still count the last one as lent
+            return CompletableFuture.supplyAsync(
+                    () -> new Idle(connections, used.lent(), used.total()),
+                    server.loops[0]::execute).get();
         } finally {
             for (CompletableFuture<AsyncConnection> c : clients) {
                 if (c.isDone() && !c.isCompletedExceptionally()) {
