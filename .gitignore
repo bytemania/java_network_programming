@@ -31,3 +31,6 @@ CLAUDE.local.md
 
 # Generated packet captures
 *.pcap
+
+# recordings hold environment variables
+*.jfr

@@ -1,0 +1,258 @@
+42135:
+2026-12-30 17:31:01
+Full thread dump OpenJDK 64-Bit Server VM (25.0.5.1+2-LTS mixed mode, sharing)
+                 JDK version: OpenJDK Runtime Environment Temurin-25.0.5.1+2 (25.0.5.1+2) (build 25.0.5.1+2-LTS)
+
+Threads class SMR info:
+_java_thread_list=0x00000009bcd0ab20, length=22, elements={
+0x0000000100be4010, 0x00000009bd09c800, 0x00000009bd09d000, 0x00000009bd09d800,
+0x00000009bd09e000, 0x00000009bd09e800, 0x00000009bd476800, 0x00000009bd477200,
+0x00000009bd09f000, 0x00000009bd09f800, 0x00000009bd198800, 0x00000009bd199000,
+0x00000009bd199800, 0x00000009bd19a000, 0x00000009bd19a800, 0x00000009bd19b000,
+0x00000009bd19b800, 0x00000009bd250800, 0x00000009bd251000, 0x00000009bd251800,
+0x00000009bd252000, 0x00000009bd252800
+}
+
+"main" #3 [4099] prio=5 os_prio=31 cpu=47.61ms elapsed=11.72s tid=0x0000000100be4010 nid=4099 waiting on condition  [0x000000016fe0a000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleepNanos0(java.base@25.0.5.1/Native Method)
+	at java.lang.Thread.sleepNanos(java.base@25.0.5.1/Thread.java:509)
+	at java.lang.Thread.sleep(java.base@25.0.5.1/Thread.java:540)
+	at com.net.ch9.HungShop.main(HungShop.java:38)
+
+"Reference Handler" #14 [24579] daemon prio=10 os_prio=31 cpu=0.10ms elapsed=11.71s tid=0x00000009bd09c800 nid=24579 waiting on condition  [0x0000000170f82000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@25.0.5.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@25.0.5.1/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@25.0.5.1/Reference.java:208)
+
+"Finalizer" #15 [25091] daemon prio=8 os_prio=31 cpu=0.06ms elapsed=11.71s tid=0x00000009bd09d000 nid=25091 in Object.wait()  [0x000000017118e000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.5.1/Native Method)
+	- waiting on <0x00000003cfe02358> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:389)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:351)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.5.1/ReferenceQueue.java:137)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.5.1/ReferenceQueue.java:215)
+	- locked <0x00000003cfe02358> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@25.0.5.1/Finalizer.java:165)
+
+"Signal Dispatcher" #16 [29443] daemon prio=9 os_prio=31 cpu=0.22ms elapsed=11.71s tid=0x00000009bd09d800 nid=29443 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #17 [25603] daemon prio=9 os_prio=31 cpu=0.16ms elapsed=11.71s tid=0x00000009bd09e000 nid=25603 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #18 [26115] daemon prio=9 os_prio=31 cpu=0.55ms elapsed=11.71s tid=0x00000009bd09e800 nid=26115 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #19 [28675] daemon prio=9 os_prio=31 cpu=3.92ms elapsed=11.71s tid=0x00000009bd476800 nid=28675 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #22 [28419] daemon prio=9 os_prio=31 cpu=15.75ms elapsed=11.71s tid=0x00000009bd477200 nid=28419 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #23 [26627] daemon prio=9 os_prio=31 cpu=0.04ms elapsed=11.71s tid=0x00000009bd09f000 nid=26627 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #24 [27139] daemon prio=8 os_prio=31 cpu=0.05ms elapsed=11.71s tid=0x00000009bd09f800 nid=27139 in Object.wait()  [0x0000000171fe2000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.5.1/Native Method)
+	- waiting on <0x00000003cfe11ec8> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.5.1/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.5.1/ReferenceQueue.java:201)
+	- locked <0x00000003cfe11ec8> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@25.0.5.1/CleanerImpl.java:146)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"order-1" #25 [27907] daemon prio=5 os_prio=31 cpu=0.51ms elapsed=11.69s tid=0x00000009bd198800 nid=27907 runnable  [0x00000001721ee000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.SocketDispatcher.read0(java.base@25.0.5.1/Native Method)
+	at sun.nio.ch.SocketDispatcher.read(java.base@25.0.5.1/SocketDispatcher.java:48)
+	at sun.nio.ch.NioSocketImpl.tryRead(java.base@25.0.5.1/NioSocketImpl.java:255)
+	at sun.nio.ch.NioSocketImpl.implRead(java.base@25.0.5.1/NioSocketImpl.java:305)
+	at sun.nio.ch.NioSocketImpl.read(java.base@25.0.5.1/NioSocketImpl.java:354)
+	at sun.nio.ch.NioSocketImpl$1.read(java.base@25.0.5.1/NioSocketImpl.java:798)
+	at java.net.Socket$SocketInputStream.implRead(java.base@25.0.5.1/Socket.java:974)
+	at java.net.Socket$SocketInputStream.read(java.base@25.0.5.1/Socket.java:964)
+	at java.net.Socket$SocketInputStream.read(java.base@25.0.5.1/Socket.java:958)
+	at com.net.ch9.HungShop.askPrice(HungShop.java:62)
+	at com.net.ch9.HungShop.sell(HungShop.java:56)
+	- locked <0x00000003cfe1c518> (a com.net.ch9.HungShop$Stock)
+	at com.net.ch9.HungShop.lambda$main$0(HungShop.java:28)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040a48.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"order-2" #26 [32771] daemon prio=5 os_prio=31 cpu=0.13ms elapsed=11.48s tid=0x00000009bd199000 nid=32771 waiting for monitor entry  [0x00000001723fa000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at com.net.ch9.HungShop.sell(HungShop.java:56)
+	- waiting to lock <0x00000003cfe1c518> (a com.net.ch9.HungShop$Stock)
+	at com.net.ch9.HungShop.lambda$main$1(HungShop.java:30)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01042000.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"order-3" #27 [43011] daemon prio=5 os_prio=31 cpu=0.08ms elapsed=11.48s tid=0x00000009bd199800 nid=43011 waiting for monitor entry  [0x0000000172606000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at com.net.ch9.HungShop.sell(HungShop.java:56)
+	- waiting to lock <0x00000003cfe1c518> (a com.net.ch9.HungShop$Stock)
+	at com.net.ch9.HungShop.lambda$main$2(HungShop.java:31)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01042230.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"refund" #28 [33283] daemon prio=5 os_prio=31 cpu=0.41ms elapsed=11.48s tid=0x00000009bd19a000 nid=33283 waiting for monitor entry  [0x0000000172812000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at com.net.ch9.HungShop.book(HungShop.java:73)
+	- waiting to lock <0x00000003cfe1dc90> (a com.net.ch9.HungShop$Journal)
+	- locked <0x00000003cfe1d140> (a com.net.ch9.HungShop$Account)
+	at com.net.ch9.HungShop.lambda$main$3(HungShop.java:32)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01042460.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"invoice" #29 [33795] daemon prio=5 os_prio=31 cpu=0.08ms elapsed=11.48s tid=0x00000009bd19a800 nid=33795 waiting for monitor entry  [0x0000000172a1e000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at com.net.ch9.HungShop.book(HungShop.java:73)
+	- waiting to lock <0x00000003cfe1d140> (a com.net.ch9.HungShop$Account)
+	- locked <0x00000003cfe1dc90> (a com.net.ch9.HungShop$Journal)
+	at com.net.ch9.HungShop.lambda$main$4(HungShop.java:33)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01042688.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"report" #30 [42755] daemon prio=5 os_prio=31 cpu=11336.53ms elapsed=11.48s tid=0x00000009bd19b000 nid=42755 runnable  [0x0000000172c2a000]
+   java.lang.Thread.State: RUNNABLE
+	at com.net.ch9.HungShop.count(HungShop.java:80)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe010428b0.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"mailer" #31 [42499] daemon prio=5 os_prio=31 cpu=1.59ms elapsed=11.48s tid=0x00000009bd19b800 nid=42499 waiting on condition  [0x0000000172e36000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.5.1/Native Method)
+	- parking to wait for  <0x00000003cfcf6140> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@25.0.5.1/LockSupport.java:369)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@25.0.5.1/AbstractQueuedSynchronizer.java:520)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@25.0.5.1/ForkJoinPool.java:4364)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@25.0.5.1/ForkJoinPool.java:4310)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@25.0.5.1/AbstractQueuedSynchronizer.java:1752)
+	at java.util.concurrent.LinkedBlockingQueue.take(java.base@25.0.5.1/LinkedBlockingQueue.java:435)
+	at com.net.ch9.HungShop.lambda$main$5(HungShop.java:35)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01042ad8.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"VirtualThread-unblocker" #32 [42243] daemon prio=5 os_prio=31 cpu=0.06ms elapsed=11.48s tid=0x00000009bd250800 nid=42243 runnable  [0x0000000173042000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.VirtualThread.takeVirtualThreadListToUnblock(java.base@25.0.5.1/Native Method)
+	at java.lang.VirtualThread.unblockVirtualThreads(java.base@25.0.5.1/VirtualThread.java:1519)
+	at java.lang.VirtualThread$$Lambda/0x000007fe0100ea58.run(java.base@25.0.5.1/Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"ForkJoinPool-1-worker-1" #34 [34819] daemon prio=5 os_prio=31 cpu=4.93ms elapsed=11.48s tid=0x00000009bd251000 nid=34819 waiting on condition  [0x000000017324e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.5.1/Native Method)
+	- parking to wait for  <0x00000003cfec6fe8> (a java.util.concurrent.ForkJoinPool)
+	at java.util.concurrent.ForkJoinPool.awaitWork(java.base@25.0.5.1/ForkJoinPool.java:2109)
+	at java.util.concurrent.ForkJoinPool.deactivate(java.base@25.0.5.1/ForkJoinPool.java:2063)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.5.1/ForkJoinPool.java:2027)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.5.1/ForkJoinWorkerThread.java:187)
+
+"Read-Poller" #35 [35331] daemon prio=5 os_prio=31 cpu=0.26ms elapsed=11.47s tid=0x00000009bd251800 nid=35331 runnable  [0x000000017345a000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.KQueue.poll(java.base@25.0.5.1/Native Method)
+	at sun.nio.ch.KQueuePoller.poll(java.base@25.0.5.1/KQueuePoller.java:68)
+	at sun.nio.ch.Poller.pollerLoop(java.base@25.0.5.1/Poller.java:248)
+	at sun.nio.ch.Poller$Pollers$$Lambda/0x000007fe01014848.run(java.base@25.0.5.1/Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"Write-Poller" #36 [35587] daemon prio=5 os_prio=31 cpu=0.05ms elapsed=11.47s tid=0x00000009bd252000 nid=35587 runnable  [0x0000000173666000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.KQueue.poll(java.base@25.0.5.1/Native Method)
+	at sun.nio.ch.KQueuePoller.poll(java.base@25.0.5.1/KQueuePoller.java:68)
+	at sun.nio.ch.Poller.pollerLoop(java.base@25.0.5.1/Poller.java:248)
+	at sun.nio.ch.Poller$Pollers$$Lambda/0x000007fe010152f0.run(java.base@25.0.5.1/Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"Attach Listener" #37 [36099] daemon prio=9 os_prio=31 cpu=1.39ms elapsed=10.31s tid=0x00000009bd252800 nid=36099 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"VM Thread" os_prio=31 cpu=2.65ms elapsed=11.72s tid=0x00000009bcc61800 nid=18179 runnable  
+
+"VM Periodic Task Thread" os_prio=31 cpu=0.31ms elapsed=11.72s tid=0x00000009bcc61400 nid=20747 waiting on condition  
+
+"G1 Service" os_prio=31 cpu=0.27ms elapsed=11.72s tid=0x0000000100bf5680 nid=21251 runnable  
+
+"G1 Refine#0" os_prio=31 cpu=0.02ms elapsed=11.72s tid=0x0000000100bf4b60 nid=21507 runnable  
+
+"G1 Conc#0" os_prio=31 cpu=0.01ms elapsed=11.72s tid=0x0000000100bf19c0 nid=13571 runnable  
+
+"G1 Main Marker" os_prio=31 cpu=0.02ms elapsed=11.72s tid=0x0000000100bf0ea0 nid=12803 runnable  
+
+"GC Thread#0" os_prio=31 cpu=0.02ms elapsed=11.72s tid=0x0000000100befd90 nid=12547 runnable  
+
+JNI global refs: 14, weak refs: 0
+
+
+Found one Java-level deadlock:
+=============================
+"refund":
+  waiting to lock monitor 0x00000009bd0a6a00 (object 0x00000003cfe1dc90, a com.net.ch9.HungShop$Journal),
+  which is held by "invoice"
+
+"invoice":
+  waiting to lock monitor 0x00000009bd0a6920 (object 0x00000003cfe1d140, a com.net.ch9.HungShop$Account),
+  which is held by "refund"
+
+Java stack information for the threads listed above:
+===================================================
+"refund":
+	at com.net.ch9.HungShop.book(HungShop.java:73)
+	- waiting to lock <0x00000003cfe1dc90> (a com.net.ch9.HungShop$Journal)
+	- locked <0x00000003cfe1d140> (a com.net.ch9.HungShop$Account)
+	at com.net.ch9.HungShop.lambda$main$3(HungShop.java:32)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01042460.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+"invoice":
+	at com.net.ch9.HungShop.book(HungShop.java:73)
+	- waiting to lock <0x00000003cfe1d140> (a com.net.ch9.HungShop$Account)
+	- locked <0x00000003cfe1dc90> (a com.net.ch9.HungShop$Journal)
+	at com.net.ch9.HungShop.lambda$main$4(HungShop.java:33)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01042688.run(Unknown Source)
+	at com.net.ch9.HungShop.lambda$start$0(HungShop.java:47)
+	at com.net.ch9.HungShop$$Lambda/0x000007fe01040c78.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+Found 1 deadlock.
+

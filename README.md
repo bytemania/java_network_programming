@@ -20,7 +20,8 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter06-clientserver/      Chapter 6: Client/Server Development and Pools (package com.net.ch6)
     chapter07-scalability/       Chapter 7: Network Scalability (package com.net.ch7)
     chapter08-fairness/          Chapter 8: Fairness (package com.net.ch8)
-    appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb)
+    chapter09-debugging/         Chapter 9: Debugging and Observing Network Programs (package com.net.ch9)
+    appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb); Flight Recorder (package com.net.appd)
       scripts/                   shell demos for kernel buffers and the receive window
 
 ## Commands
@@ -114,7 +115,38 @@ Shell demos:
     ./chapter08-fairness/scripts/demo-fair-server.sh
     ./chapter08-fairness/scripts/demo-client-key.sh
     ./chapter08-fairness/scripts/demo-puzzle.sh
+    ./chapter09-debugging/scripts/demo-no-connection.sh
+    ./chapter09-debugging/scripts/demo-lost-connection.sh
+    ./chapter09-debugging/scripts/demo-error-text.sh
+    ./chapter09-debugging/scripts/demo-kernel-view.sh
+    ./chapter09-debugging/scripts/demo-ask-reach.sh
+    ./chapter09-debugging/scripts/demo-ask-listen.sh
+    ./chapter09-debugging/scripts/demo-ask-process.sh
+    ./chapter09-debugging/scripts/demo-ask-queues.sh
+    ./chapter09-debugging/scripts/demo-ask-states.sh
+    ./chapter09-debugging/scripts/demo-ask-tcp.sh
+    ./chapter09-debugging/scripts/demo-wiretap.sh
+    ./chapter09-debugging/scripts/demo-der-view.sh
+    ./chapter09-debugging/scripts/demo-fault-test.sh
+    ./chapter09-debugging/scripts/demo-who-waits.sh
+    ./chapter09-debugging/scripts/demo-slow-reads.sh
+    ./chapter09-debugging/scripts/demo-hung-shop.sh
+    ./chapter09-debugging/scripts/demo-dump-reader.sh
+    ./chapter09-debugging/scripts/demo-connection-log.sh
+    ./chapter09-debugging/scripts/demo-investigation.sh
+    ./chapter09-debugging/scripts/demo-safe-log.sh
+    ./chapter09-debugging/scripts/demo-sealed-capture.sh
+    ./chapter09-debugging/scripts/demo-request-event.sh
+    ./chapter09-debugging/scripts/demo-jcmd.sh
+    ./chapter09-debugging/scripts/demo-capture.sh
     ./appendix/scripts/check-environment.sh
+    ./appendix/scripts/demo-hang-report.sh
+    ./appendix/scripts/demo-hang-forever.sh
+    ./appendix/scripts/demo-watchdog.sh
+    ./appendix/scripts/demo-rescue.sh
+    ./appendix/scripts/demo-jfr-security.sh
+    ./appendix/scripts/demo-jfr-server.sh
+    ./appendix/scripts/demo-tda.sh
     ./appendix/scripts/demo-socket-http-server.sh
     ./appendix/scripts/demo-nio-http-server.sh
     ./appendix/scripts/demo-http-probes.sh
