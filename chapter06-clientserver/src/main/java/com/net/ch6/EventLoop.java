@@ -21,8 +21,10 @@ final class EventLoop implements Executor {
 
     private record Timer(long at, Runnable task) { }
 
+    static final int BUFFERS = 1_000;
+
     final Selector selector = Selector.open();
-    final BufferPool buffers = new BufferPool(Frame.MAX_SIZE, 1_000);
+    final BufferPool buffers = new BufferPool(Frame.MAX_SIZE, BUFFERS);
     private final Queue<Runnable> tasks = new ConcurrentLinkedQueue<>();
     private final PriorityQueue<Timer> timers =
             new PriorityQueue<>((a, b) -> Long.signum(a.at - b.at));

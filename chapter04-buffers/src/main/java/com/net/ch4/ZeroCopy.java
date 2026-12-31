@@ -17,7 +17,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 
-/** Sends a file three ways and measures time and the sender's CPU time. */
+/** Sends a file four ways and measures time and the sender's CPU time. */
 public class ZeroCopy {
 
     static final long SIZE = 512L << 20;                   // 512 MiB
@@ -43,7 +43,10 @@ public class ZeroCopy {
         Path file = Files.createTempFile("zerocopy", ".bin");
         try {
             createFile(file, size);
-            IO.println(measure("stream copy, 8 KiB array", file, ZeroCopy::streamCopy, RUNS));
+            IO.println(measure("stream copy, 8 KiB array", file,
+                    (f, out) -> streamCopy(f, out, 8 * 1024), RUNS));
+            IO.println(measure("stream copy, 64 KiB array", file,
+                    (f, out) -> streamCopy(f, out, 64 * 1024), RUNS));
             IO.println(measure("channel copy, 64 KiB direct", file, ZeroCopy::channelCopy,
                     RUNS));
             IO.println(measure("FileChannel.transferTo", file, ZeroCopy::transferTo, RUNS));
@@ -63,10 +66,12 @@ public class ZeroCopy {
         }
     }
 
-    static void streamCopy(Path file, SocketChannel out) throws IOException {
+    /** Copies through a heap array of {@code size} bytes. */
+    static void streamCopy(Path file, SocketChannel out, int size)
+            throws IOException {
         try (InputStream in = new FileInputStream(file.toFile())) {
             OutputStream sock = out.socket().getOutputStream();
-            byte[] buf = new byte[8 * 1024];
+            byte[] buf = new byte[size];
             for (int n; (n = in.read(buf)) > 0; ) {
                 sock.write(buf, 0, n);                    // file -> heap -> kernel
             }

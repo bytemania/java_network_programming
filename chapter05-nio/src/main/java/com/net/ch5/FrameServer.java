@@ -88,6 +88,7 @@ public class FrameServer implements Runnable, AutoCloseable {
                 }
                 in.getInt();
                 answer(in.getInt());
+                frameSince = 0;                  // this frame is complete
             }
             in.compact();
             boolean half = in.position() > 0 && !completeFrame();

@@ -4,6 +4,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetAddress;
+import java.net.ProtocolException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.ByteBuffer;
@@ -77,6 +78,9 @@ public class BufferOverRead {
             try (Socket s = listener.accept()) {
                 DataInputStream in = new DataInputStream(s.getInputStream());
                 int length = in.readUnsignedShort();
+                if (fixed && (length < 3 || length > pooled.capacity())) {
+                    throw new ProtocolException("record length " + length);
+                }
                 pooled.clear();
                 in.readFully(pooled.array(), 0, length);   // record into the pool
                 pooled.limit(length);

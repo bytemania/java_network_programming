@@ -146,7 +146,7 @@ public class AsyncEcho {
             ch.read(ByteBuffer.allocate(8));
         } catch (ReadPendingException e) {
             twoReads = e.toString();
-            both.accept("two reads at once: " + e);
+            both.accept("second read: " + e);
         }
         Thread.sleep(100);
         server.group().shutdownNow();

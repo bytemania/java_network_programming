@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs ZeroCopy (Listing ch4-zerocopy): sends a file three ways over loopback and measures time and CPU.
+# Runs ZeroCopy (Listing ch4-zerocopy): sends a file four ways over loopback and measures time and CPU.
 # Usage: demo-zero-copy.sh [size-in-MiB]   (default 512; needs that much free disk space in $TMPDIR)
 set -euo pipefail
 

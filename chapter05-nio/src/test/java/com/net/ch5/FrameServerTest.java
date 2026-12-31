@@ -61,6 +61,24 @@ class FrameServerTest {
         return ByteBuffer.allocate(8).putInt(4).putInt(n).array();
     }
 
+    /** Each write ends one frame and starts the next, so half a frame is always waiting. */
+    @Test
+    void theFrameDeadlineStartsAgainWithEachFrame() throws Exception {
+        try (Socket s = open()) {
+            DataInputStream in = new DataInputStream(s.getInputStream());
+            byte[] frame = request(1);
+            s.getOutputStream().write(frame, 0, 4);
+            for (int i = 0; i < 6; i++) {                    // 600 ms, twice the deadline
+                Thread.sleep(100);
+                byte[] next = new byte[frame.length];
+                System.arraycopy(frame, 4, next, 0, 4);
+                System.arraycopy(frame, 0, next, 4, 4);
+                s.getOutputStream().write(next);
+                assertThat(in.readNBytes(5)).hasSize(5);
+            }
+        }
+    }
+
     private String awaitLog(String fragment) throws Exception {
         long deadline = System.nanoTime() + Duration.ofSeconds(5).toNanos();
         while (System.nanoTime() < deadline) {

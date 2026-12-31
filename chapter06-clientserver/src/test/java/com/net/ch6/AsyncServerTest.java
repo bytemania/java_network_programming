@@ -176,6 +176,45 @@ class AsyncServerTest {
     }
 
     @Test
+    void halfAFrameIsCutLongBeforeTheIdleLimit() throws Exception {
+        AsyncServer server = server(1, 30_000);
+        Socket half = rawLogin(server);
+        Socket whole = rawLogin(server);
+        long start = System.nanoTime();
+        half.getOutputStream().write(0);                  // one byte, and no more
+
+        assertThat(closedWithin(half)).isTrue();
+
+        assertThat((System.nanoTime() - start) / 1_000_000).isBetween(900L, 3_500L);
+        assertThat(server.loops[0].buffers.lent()).isZero();
+        send(whole, new Frame(1, Frame.PING, new byte[0]));       // idle is not half
+        assertThat(Frame.read(whole.getInputStream()).type()).isEqualTo(Frame.OK);
+    }
+
+    @Test
+    void aClientWithoutAPlaceGetsBusyInsteadOfTheChallenge() throws Exception {
+        AsyncServer server = server(1, 30_000);
+        for (int i = 0; i < AsyncServer.MAX_CLIENTS; i++) {
+            Frame.read(raw(server).getInputStream());     // one after the other
+        }
+
+        Socket extra = raw(server);
+        Frame busy = Frame.read(extra.getInputStream());
+
+        assertThat(busy.id()).isZero();
+        assertThat(busy.type()).isEqualTo(Frame.BUSY);
+        assertThat(closedWithin(extra)).isTrue();
+
+        sockets.getFirst().close();                       // a place becomes free
+        long end = System.nanoTime() + 5_000_000_000L;
+        while (server.clients.get() == AsyncServer.MAX_CLIENTS && System.nanoTime() < end) {
+            Thread.sleep(10);
+        }
+        assertThat(Frame.read(raw(server).getInputStream()).type())
+                .isEqualTo(Frame.CHALLENGE);
+    }
+
+    @Test
     void manyIdleConnectionsNeedOnlyOneBuffer() throws Exception {
         AsyncServer server = server(1, 30_000);
         List<SyncConnection> clients = new ArrayList<>();

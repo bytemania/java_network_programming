@@ -19,6 +19,7 @@ final class FrameConnection implements EventLoop.Handler {
 
     static final int HIGH_WATER = 256 * 1024;    // queued output that stops reading
     static final int MAX_BUSY = 64;              // requests without an answer
+    static final long FRAME_NANOS = 1_000_000_000L;   // for the rest of a frame
 
     final EventLoop loop;
     private final SocketChannel channel;
@@ -26,6 +27,7 @@ final class FrameConnection implements EventLoop.Handler {
     private final Listener listener;
     private final Deque<ByteBuffer> out = new ArrayDeque<>();
     private ByteBuffer in;                       // null while nothing is half read
+    private long halfSince;                      // 0 when no frame is half read
     private int queued;
     private boolean decoding;
     private boolean ending;                      // close as soon as nothing is open
@@ -70,6 +72,7 @@ final class FrameConnection implements EventLoop.Handler {
         in.flip();
         Frame f;
         while (!closed && mayRead() && (f = Frame.decode(in)) != null) {
+            halfSince = 0;                       // this frame is complete
             listener.frame(this, f);
         }
         decoding = false;
@@ -77,6 +80,16 @@ final class FrameConnection implements EventLoop.Handler {
             loop.buffers.give(in);               // an idle connection holds none
             in = null;
         }
+        if (in == null || !mayRead()) {
+            halfSince = 0;
+        } else if (halfSince == 0) {
+            halfSince = System.nanoTime();       // the first half has just come
+        }
+    }
+
+    /** Has the rest of a frame been missing for too long? */
+    boolean late() {
+        return halfSince != 0 && System.nanoTime() - halfSince > FRAME_NANOS;
     }
 
     private boolean mayRead() {

@@ -20,7 +20,11 @@ import org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters;
 /** Event loops move the bytes, a bounded pool of workers does the blocking work. */
 public class AsyncServer {
 
+    /** A connection needs one buffer at most, so there is always one for it. */
+    static final int MAX_CLIENTS = EventLoop.BUFFERS;
+
     final EventLoop[] loops;
+    final AtomicInteger clients = new AtomicInteger();
     final AtomicInteger accepted = new AtomicInteger();
     final AtomicInteger refused = new AtomicInteger();
     private final ServerSocketChannel listener = ServerSocketChannel.open();
@@ -55,9 +59,20 @@ public class AsyncServer {
         public void ready(SelectionKey key) throws IOException {
             SocketChannel ch;
             while ((ch = listener.accept()) != null) {
+                if (clients.incrementAndGet() > MAX_CLIENTS) {
+                    clients.decrementAndGet();
+                    refuse(ch);
+                    continue;
+                }
                 SocketChannel channel = ch;
                 EventLoop loop = loops[accepted.getAndIncrement() % loops.length];
                 loop.execute(() -> new Session(loop, channel));
+            }
+        }
+
+        private void refuse(SocketChannel ch) throws IOException {
+            try (ch) {
+                ch.write(new Frame(0, Frame.BUSY, new byte[0]).encode());
             }
         }
 
@@ -78,19 +93,20 @@ public class AsyncServer {
                 FrameConnection c = new FrameConnection(loop, channel, this);
                 open.add(c);
                 c.send(new Frame(0, Frame.CHALLENGE, challenge));
-                loop.after(idleMillis, () -> check(c));
+                loop.after(Math.min(idleMillis, 1_000), () -> check(c));
             } catch (IOException e) {
+                clients.decrementAndGet();
                 System.err.println("connection failed: " + e.getMessage());
             }
         }
 
-        /** Also ends logins and frames that never become complete. */
+        /** Ends idle clients, logins that never come, and frames without an end. */
         private void check(FrameConnection c) {
             long left = idleMillis - (System.nanoTime() - last) / 1_000_000;
-            if (c.busy == 0 && left <= 0) {
-                c.close(new TimeoutException("idle"));
+            if (c.late() || c.busy == 0 && left <= 0) {
+                c.close(new TimeoutException(c.late() ? "half a frame" : "idle"));
             } else if (!c.closed) {
-                c.loop.after(Math.max(left, 100), () -> check(c));
+                c.loop.after(Math.clamp(left, 100, 1_000), () -> check(c));
             }
         }
 
@@ -128,6 +144,7 @@ public class AsyncServer {
         @Override
         public void closed(FrameConnection c, Exception why) {
             open.remove(c);
+            clients.decrementAndGet();
         }
     }
 

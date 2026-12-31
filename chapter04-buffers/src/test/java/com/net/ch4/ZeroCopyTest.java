@@ -45,6 +45,10 @@ class ZeroCopyTest {
         }
     }
 
+    private static ZeroCopy.Sender stream(int size) {
+        return (file, out) -> ZeroCopy.streamCopy(file, out, size);
+    }
+
     private Path randomFile(int size) throws IOException {
         byte[] data = new byte[size];
         new Random(1).nextBytes(data);
@@ -52,11 +56,12 @@ class ZeroCopyTest {
     }
 
     @Test
-    void allThreeMethodsDeliverTheFileByteForByte() throws Exception {
+    void allMethodsDeliverTheFileByteForByte() throws Exception {
         Path file = randomFile(3 * (1 << 20) + 12_345);             // not a multiple of any buffer
         byte[] expected = Files.readAllBytes(file);
 
-        assertThat(transfer(file, ZeroCopy::streamCopy)).isEqualTo(expected);
+        assertThat(transfer(file, stream(8 * 1024))).isEqualTo(expected);
+        assertThat(transfer(file, stream(64 * 1024))).isEqualTo(expected);
         assertThat(transfer(file, ZeroCopy::channelCopy)).isEqualTo(expected);
         assertThat(transfer(file, ZeroCopy::transferTo)).isEqualTo(expected);
     }
@@ -65,7 +70,7 @@ class ZeroCopyTest {
     void anEmptyFileSendsNothingAndEndsTheStream() throws Exception {
         Path empty = Files.write(dir.resolve("empty.bin"), new byte[0]);
 
-        assertThat(transfer(empty, ZeroCopy::streamCopy)).isEmpty();
+        assertThat(transfer(empty, stream(8 * 1024))).isEmpty();
         assertThat(transfer(empty, ZeroCopy::channelCopy)).isEmpty();
         assertThat(transfer(empty, ZeroCopy::transferTo)).isEmpty();
     }

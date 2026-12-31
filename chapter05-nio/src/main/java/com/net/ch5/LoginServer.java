@@ -118,7 +118,9 @@ public class LoginServer implements Runnable, AutoCloseable {
                 request(key, password);
             }
         } catch (IOException e) {
-            close(key);
+            if (key.channel() != listener) {     // never close the listener
+                close(key);
+            }
         }
     }
 

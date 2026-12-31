@@ -63,6 +63,29 @@ class BufferOverReadTest {
     }
 
     @Test
+    void theFixedServerRefusesARecordLengthThatCannotBeRight() throws Exception {
+        for (int length : new int[] {0, 2, 1025, 65_535}) {
+            java.net.InetAddress lo = java.net.InetAddress.getLoopbackAddress();
+            List<String> log = new java.util.concurrent.CopyOnWriteArrayList<>();
+            try (java.net.ServerSocket listener = new java.net.ServerSocket(0, 50, lo)) {
+                Thread server = Thread.ofVirtual().start(() -> BufferOverRead.serve(
+                        listener, true, new BufferOverRead.Pool(), log::add));
+                for (int i = 0; i < 2; i++) {                // it serves two connections
+                    try (java.net.Socket s = new java.net.Socket(lo,
+                            listener.getLocalPort())) {
+                        s.getOutputStream().write(new byte[] {(byte) (length >> 8),
+                                (byte) length});
+                        assertThat(s.getInputStream().read()).isEqualTo(-1);
+                    }
+                }
+                server.join();
+            }
+            String line = "  server: java.net.ProtocolException: record length " + length;
+            assertThat(log).containsExactly(line, line);
+        }
+    }
+
+    @Test
     void anHonestEchoIsAnsweredByBothServers() throws Exception {
         // claimed == payload length: the fix must not break the normal case
         for (boolean fixed : new boolean[] {false, true}) {
