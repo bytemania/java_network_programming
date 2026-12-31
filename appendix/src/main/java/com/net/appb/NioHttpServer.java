@@ -40,9 +40,14 @@ public class NioHttpServer implements Runnable, AutoCloseable {
 
         Connection(SocketChannel channel) throws IOException {
             this.channel = channel;
-            channel.configureBlocking(false);
-            channel.setOption(StandardSocketOptions.TCP_NODELAY, true);
-            key = channel.register(selector, SelectionKey.OP_READ);
+            try {
+                channel.configureBlocking(false);
+                channel.setOption(StandardSocketOptions.TCP_NODELAY, true);
+                key = channel.register(selector, SelectionKey.OP_READ);
+            } catch (IOException e) {
+                channel.close();                 // the client has already gone
+                throw e;
+            }
             key.attach(this);
             expireIn(SocketHttpServer.IDLE_MS);
         }

@@ -30,7 +30,9 @@ public class DumpReader {
         after.forEach((name, text) -> {
             Matcher m = HOLDS.matcher(text);
             while (m.find()) {
-                owner.put(m.group(1), name);
+                if (!givenBack(text, m.group(1))) {
+                    owner.put(m.group(1), name);
+                }
             }
         });
 
@@ -58,6 +60,12 @@ public class DumpReader {
             }
         }
         return result;
+    }
+
+    /** A thread in wait() still shows "locked", but it has given the lock back. */
+    static boolean givenBack(String text, String lock) {
+        return text.contains("- waiting on <" + lock)
+                || text.contains("- waiting to re-lock in wait() <" + lock);
     }
 
     static double cpu(String text) {

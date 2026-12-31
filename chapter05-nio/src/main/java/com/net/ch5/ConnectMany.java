@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
-/** Many connects at once on one thread, all under one deadline. */
+/** Many connects at the same time on one thread, all under one deadline. */
 public class ConnectMany {
 
     record Attempt(String name, InetSocketAddress address) { }

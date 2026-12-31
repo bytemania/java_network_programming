@@ -181,6 +181,7 @@ Shell demos:
     ./chapter12-security/scripts/demo-length-leak.sh
     ./chapter12-security/scripts/demo-timing-leak.sh
     ./chapter12-security/scripts/demo-slow-attack.sh
+    ./chapter12-security/scripts/demo-places.sh
     ./chapter12-security/scripts/demo-nonce-reuse.sh
     ./chapter12-security/scripts/demo-frame-attacks.sh
     ./chapter12-security/scripts/demo-first-key.sh

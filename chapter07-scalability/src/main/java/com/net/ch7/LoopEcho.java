@@ -60,18 +60,25 @@ final class LoopEcho {
                 echo((SocketChannel) key.channel(), buffer);
             }
         } catch (IOException e) {
-            close(key);
+            if (key.channel() != listener) {     // never close the listener
+                close(key);                      // this connection only
+            }
         }
     }
 
     private void accept() throws IOException {   // only the first loop does this
         SocketChannel client = listener.accept();
-        if (client != null) {
+        if (client == null) {
+            return;
+        }
+        try {
             client.configureBlocking(false);
             client.setOption(StandardSocketOptions.TCP_NODELAY, true);
             Selector loop = loops[Math.floorMod(next++, loops.length)];
             client.register(loop, SelectionKey.OP_READ);
             loop.wakeup();                       // so that it sees the new key
+        } catch (IOException e) {
+            client.close();                      // it has already gone
         }
     }
 

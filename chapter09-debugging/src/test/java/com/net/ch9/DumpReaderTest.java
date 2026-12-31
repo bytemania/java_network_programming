@@ -16,6 +16,19 @@ import org.junit.jupiter.api.io.TempDir;
 class DumpReaderTest {
 
     @Test
+    void aThreadInWaitDoesNotHoldTheLockThatItShows() {
+        String waiting = "- waiting on <0x1>\n- locked <0x1>";
+        String locking = "- locked <0x1>\n- waiting to re-lock in wait() <0x1>";
+
+        org.assertj.core.api.Assertions.assertThat(DumpReader.givenBack(waiting, "0x1"))
+                .isTrue();
+        org.assertj.core.api.Assertions.assertThat(DumpReader.givenBack(locking, "0x1"))
+                .isTrue();
+        org.assertj.core.api.Assertions.assertThat(
+                DumpReader.givenBack("- locked <0x1>", "0x1")).isFalse();
+    }
+
+    @Test
     void theSampleDumpsShowTheChainTheCircleAndTheBusyThread() throws Exception {
         List<String> lines = read();
 

@@ -2,6 +2,7 @@ package com.net.ch7;
 
 import java.io.IOException;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Comparator;
@@ -79,7 +80,9 @@ final class Balancer {
     /** Connects, or returns null and leaves this server out for one second. */
     private Socket connect(Backend b) {
         try {
-            Socket s = new Socket(InetAddress.getLoopbackAddress(), b.port);
+            Socket s = new Socket();
+            s.connect(new InetSocketAddress(
+                    InetAddress.getLoopbackAddress(), b.port), 1_000);
             synchronized (this) {
                 b.total++;
             }
@@ -100,8 +103,17 @@ final class Balancer {
         try {
             from.getInputStream().transferTo(to.getOutputStream());
             to.shutdownOutput();                 // passes the end on
+        } catch (IOException e) {                // one side broke: end both
+            close(from);
+            close(to);
+        }
+    }
+
+    private static void close(Socket s) {
+        try {
+            s.close();
         } catch (IOException e) {
-            // the other direction ends as well
+            // it is gone either way
         }
     }
 }

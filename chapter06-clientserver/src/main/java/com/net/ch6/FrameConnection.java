@@ -39,10 +39,15 @@ final class FrameConnection implements EventLoop.Handler {
         this.loop = loop;
         this.channel = channel;
         this.listener = listener;
-        channel.configureBlocking(false);
-        channel.setOption(StandardSocketOptions.TCP_NODELAY, true);
-        key = channel.register(loop.selector, channel.isConnected()
-                ? SelectionKey.OP_READ : SelectionKey.OP_CONNECT, this);
+        try {
+            channel.configureBlocking(false);
+            channel.setOption(StandardSocketOptions.TCP_NODELAY, true);
+            key = channel.register(loop.selector, channel.isConnected()
+                    ? SelectionKey.OP_READ : SelectionKey.OP_CONNECT, this);
+        } catch (IOException e) {
+            channel.close();                     // the peer has already gone
+            throw e;
+        }
     }
 
     @Override

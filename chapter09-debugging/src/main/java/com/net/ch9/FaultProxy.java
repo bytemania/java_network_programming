@@ -30,7 +30,8 @@ final class FaultProxy implements AutoCloseable {
     private void accept() {
         try {
             while (true) {
-                connect(listener.accept());
+                Socket client = listener.accept();
+                Thread.ofVirtual().start(() -> serve(client));
             }
         } catch (IOException e) {
             // closed
@@ -38,21 +39,20 @@ final class FaultProxy implements AutoCloseable {
     }
 
     /** Joins the client to the server; without a server, the client is closed at once. */
-    private void connect(Socket client) throws IOException {
-        Socket server;
-        try {
-            server = new Socket(InetAddress.getLoopbackAddress(), target);
-        } catch (IOException e) {
-            client.close();                      // and go on accepting
-            return;
+    private void serve(Socket client) {
+        try (client;
+             Socket server = new Socket(InetAddress.getLoopbackAddress(), target)) {
+            Thread back = Thread.ofVirtual().start(() -> copy(server, client, fault));
+            copy(client, server, Fault.NONE);
+            back.join();                         // then both sockets are closed
+        } catch (IOException | InterruptedException e) {
+            // the server cannot be reached
         }
-        Thread.ofVirtual().start(() -> copy(client, server, Fault.NONE));
-        Thread.ofVirtual().start(() -> copy(server, client, fault));
     }
 
     /** Copies byte by byte; the fault decides what happens to each one. */
     private static void copy(Socket from, Socket to, Fault fault) {
-        try (from; to) {
+        try {
             InputStream in = from.getInputStream();
             OutputStream out = to.getOutputStream();
             int count = 0;
@@ -67,14 +67,24 @@ final class FaultProxy implements AutoCloseable {
                     case CUT, RESET -> {
                         if (count == 10) {
                             to.setSoLinger(fault == Fault.RESET, 0);
-                            return;              // closes both sides
+                            throw new IOException("broken on purpose");
                         }
                     }
                 }
                 out.write(b);
             }
+            to.shutdownOutput();                 // pass the end on
         } catch (IOException | InterruptedException e) {
-            // one side has gone
+            close(to);
+            close(from);
+        }
+    }
+
+    private static void close(Socket s) {
+        try {
+            s.close();
+        } catch (IOException e) {
+            // it is gone either way
         }
     }
 

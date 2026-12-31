@@ -10,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeoutException;
 import org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters;
 
-/** A client connection for many calls at once. Each call returns a future. */
+/** A client connection for overlapping calls. Each call returns a future. */
 final class AsyncConnection implements FrameConnection.Listener {
 
     final EventLoop loop;

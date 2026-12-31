@@ -22,7 +22,7 @@ final class SickServer implements AutoCloseable {
     private void work() {
         while (!listener.isClosed()) {
             try (Socket s = listener.accept()) {
-                s.setSoTimeout(timeout);         // 0 means: wait forever
+                s.setSoTimeout(timeout);         // 0 means: wait for ever
                 for (int b; (b = s.getInputStream().read()) >= 0; ) {
                     s.getOutputStream().write(b);
                 }

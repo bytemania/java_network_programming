@@ -3,7 +3,7 @@ package com.net.ch8;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** One client sends 500 requests at once, then nine others send one each. */
+/** One client sends 500 requests in one go, then nine others send one each. */
 final class OneGreedy {
 
     static void main() throws Exception {
