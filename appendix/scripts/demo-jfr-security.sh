@@ -13,6 +13,6 @@ env -i HOME=/tmp PATH=/usr/bin:/bin SHOP_PASSWORD=not-a-real-one "$JAVA" \
     -cp "$CLASSES" com.net.appd.MoodyShop "$PORT" > /dev/null
 
 run "jfr view environment-variables moody.jfr"
-run "jfr scrub --exclude-events InitialEnvironmentVariable,InitialSystemProperty moody.jfr clean.jfr"
+run "jfr scrub --exclude-events InitialEnvironmentVariable,InitialSystemProperty,JVMInformation,SystemProcess moody.jfr clean.jfr"
 run "grep -ac not-a-real-one moody.jfr"
 run "grep -ac not-a-real-one clean.jfr"

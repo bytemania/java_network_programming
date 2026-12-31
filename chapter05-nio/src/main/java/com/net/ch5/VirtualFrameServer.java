@@ -15,6 +15,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
@@ -56,8 +57,8 @@ public class VirtualFrameServer implements Runnable, AutoCloseable {
 
     @Override
     public void run() {
-        try {
-            while (true) {
+        while (!listener.isClosed()) {
+            try {
                 Socket s = listener.accept();
                 if (free.tryAcquire()) {
                     open.add(s);
@@ -66,11 +67,9 @@ public class VirtualFrameServer implements Runnable, AutoCloseable {
                     refused.incrementAndGet();
                     s.close();
                 }
+            } catch (IOException e) {            // no descriptor is free
+                LockSupport.parkNanos(100_000_000);
             }
-        } catch (IOException e) {
-            if (!listener.isClosed()) {
-                throw new IllegalStateException("the listener failed", e);
-            }                                    // close() was called: the loop ends
         }
     }
 

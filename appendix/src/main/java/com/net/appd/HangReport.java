@@ -39,15 +39,18 @@ public class HangReport {
     static String why(RecordedEvent e) {
         return switch (e.getEventType().getName()) {
             case "jdk.SocketRead" -> "reads from port " + e.getInt("port");
-            case "jdk.JavaMonitorEnter" -> {
-                RecordedClass lock = e.getValue("monitorClass");
-                RecordedThread owner = e.getValue("previousOwner");
-                yield "waits for " + lock.getName().replaceAll(".*\\.", "")
-                        + ", owner " + name(owner);
-            }
+            case "jdk.JavaMonitorEnter" -> "waits for " + type(e, "monitorClass")
+                    + ", owner " + name(e.getValue("previousOwner"));
+            case "jdk.ThreadPark" -> "waits for " + type(e, "parkedClass");
             case "jdk.GCPhasePause" -> "garbage collection";
             default -> "";
         };
+    }
+
+    /** The class of a lock or a queue, without its package. */
+    static String type(RecordedEvent e, String field) {
+        RecordedClass type = e.getValue(field);
+        return type == null ? "something" : type.getName().replaceAll(".*\\.", "");
     }
 
     static String name(RecordedThread thread) {

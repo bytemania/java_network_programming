@@ -15,9 +15,10 @@ public class JfrServer {
             + "'capabilities':{'tools':{}},"
             + "'serverInfo':{'name':'jfr','version':'1'}}";
     static final String TOOLS = "{'tools':["
-            + tool("long_waits", "Waits longer than a second for a socket, a lock or "
-                    + "the garbage collector, sorted by time. Only waits that have "
-                    + "ended: a thread that still hangs is not in this list.") + ","
+            + tool("long_waits", "Waits longer than a second for a socket, a lock, a "
+                    + "queue or the garbage collector, sorted by time. Not in it: "
+                    + "threads that still hang, and reads that ended with an error, "
+                    + "for example a timeout.") + ","
             + tool("thread_dump", "The last thread dump in the recording, with "
                     + "deadlocks. Virtual threads are not in it.") + "]}";
 
@@ -64,7 +65,7 @@ public class JfrServer {
     static String longWaits(Path recording) throws IOException {
         List<String> waits = HangReport.longWaits(recording);
         return waits.isEmpty()
-                ? "No long wait has ended. Threads may still hang: call thread_dump."
+                ? "The list is empty, but threads may still hang: call thread_dump."
                 : String.join("\n", waits);
     }
 

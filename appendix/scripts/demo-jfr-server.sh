@@ -8,7 +8,7 @@ set -euo pipefail
 source "$(dirname "$0")/jfr-demo-common.sh"
 
 record_moody > /dev/null
-run "jfr scrub --exclude-events InitialEnvironmentVariable,InitialSystemProperty moody.jfr last.jfr"
+run "jfr scrub --exclude-events InitialEnvironmentVariable,InitialSystemProperty,JVMInformation,SystemProcess moody.jfr last.jfr"
 
 {
     echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}'

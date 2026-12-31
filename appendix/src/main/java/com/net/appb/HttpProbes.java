@@ -37,7 +37,7 @@ public class HttpProbes {
     static final String[][] PROBES = {
         {"GET, then close", GET + CLOSE},
         {"HEAD", "HEAD / HTTP/1.1\r\nHost: a\r\n" + CLOSE},
-        {"three requests at once", GET + "\r\n" + POST + "Content-Length: 2\r\n\r\nok"
+        {"three requests together", GET + "\r\n" + POST + "Content-Length: 2\r\n\r\nok"
                 + GET + CLOSE},
         {"HEAD /echo, then GET", "HEAD /echo HTTP/1.1\r\nHost: a\r\n\r\n"
                 + GET + CLOSE},

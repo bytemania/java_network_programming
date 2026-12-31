@@ -15,6 +15,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 
 /** An HTTP/1.1 server with blocking sockets and one virtual thread per connection. */
 public class SocketHttpServer implements Runnable, AutoCloseable {
@@ -49,8 +50,8 @@ public class SocketHttpServer implements Runnable, AutoCloseable {
 
     @Override
     public void run() {
-        try {
-            while (true) {
+        while (!listener.isClosed()) {
+            try {
                 Socket s = listener.accept();
                 if (free.tryAcquire()) {
                     open.add(s);
@@ -58,11 +59,9 @@ public class SocketHttpServer implements Runnable, AutoCloseable {
                 } else {
                     s.close();
                 }
+            } catch (IOException e) {            // no descriptor is free
+                LockSupport.parkNanos(100_000_000);
             }
-        } catch (IOException e) {
-            if (!listener.isClosed()) {
-                throw new IllegalStateException("the listener failed", e);
-            }                                    // close() was called: the loop ends
         }
     }
 
@@ -118,19 +117,22 @@ public class SocketHttpServer implements Runnable, AutoCloseable {
     /** Reads until the buffer holds a complete request. */
     private HttpRequest next(Socket s, ByteBuffer in)
             throws IOException, HttpRequest.Rejected {
-        long deadline = 0;                       // 0: no byte of a request yet
+        long deadline = System.nanoTime() + IDLE_MS * 1_000_000L;
+        boolean begun = false;                   // no byte of a request yet
         while (true) {
             HttpRequest request = HttpRequest.parse(in.flip());
             in.compact();
             if (request != null) {
                 return request;
             }
-            long left = IDLE_MS;
-            if (in.position() > 0) {
-                deadline = deadline != 0 ? deadline
-                        : System.nanoTime() + REQUEST_MS * 1_000_000L;
-                left = (deadline - System.nanoTime()) / 1_000_000;
-                HttpRequest.require(left > 0, 408);
+            if (!begun && in.position() > 0) {
+                begun = true;
+                deadline = System.nanoTime() + REQUEST_MS * 1_000_000L;
+            }
+            long left = (deadline - System.nanoTime()) / 1_000_000;
+            if (left <= 0) {
+                HttpRequest.require(!begun, 408);
+                return null;                     // idle too long
             }
             try {
                 s.setSoTimeout((int) left);
@@ -141,8 +143,7 @@ public class SocketHttpServer implements Runnable, AutoCloseable {
                 }
                 in.position(in.position() + n);
             } catch (SocketTimeoutException e) {
-                HttpRequest.require(in.position() == 0, 408);
-                return null;
+                // now the time is over, and the loop sees it
             }
         }
     }

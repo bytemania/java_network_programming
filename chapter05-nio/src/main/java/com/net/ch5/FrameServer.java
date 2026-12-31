@@ -194,7 +194,7 @@ public class FrameServer implements Runnable, AutoCloseable {
         Connection c = (Connection) key.attachment();
         try {
             if (c == null) {
-                accept();
+                accept(key);
             } else {
                 c.ready();
             }
@@ -205,9 +205,9 @@ public class FrameServer implements Runnable, AutoCloseable {
         }
     }
 
-    void accept() throws IOException {
+    void accept(SelectionKey door) throws IOException {
         SocketChannel ch;
-        while ((ch = listener.accept()) != null) {
+        while ((ch = next(door)) != null) {
             if (connections >= limits.maxConnections()) {
                 refused++;
                 ch.close();
@@ -218,13 +218,28 @@ public class FrameServer implements Runnable, AutoCloseable {
         }
     }
 
+    /** The next client, or null. Without a free descriptor, the door closes. */
+    SocketChannel next(SelectionKey door) {
+        try {
+            return listener.accept();
+        } catch (IOException e) {
+            door.interestOps(0);                 // the next sweep opens it again
+            return null;
+        }
+    }
+
     void sweep(long now) {
         for (SelectionKey key : selector.keys()) {
-            if (key.isValid() && key.attachment() instanceof Connection c) {
+            if (!key.isValid()) {
+                continue;
+            }
+            if (key.attachment() instanceof Connection c) {
                 String why = c.expired(now);
                 if (why != null) {
                     close(c, why);
                 }
+            } else {
+                key.interestOps(SelectionKey.OP_ACCEPT);
             }
         }
     }

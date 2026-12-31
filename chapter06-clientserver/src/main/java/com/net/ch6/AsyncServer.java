@@ -58,7 +58,7 @@ public class AsyncServer {
         @Override
         public void ready(SelectionKey key) throws IOException {
             SocketChannel ch;
-            while ((ch = listener.accept()) != null) {
+            while ((ch = next(key)) != null) {
                 if (clients.incrementAndGet() > MAX_CLIENTS) {
                     clients.decrementAndGet();
                     refuse(ch);
@@ -67,6 +67,21 @@ public class AsyncServer {
                 SocketChannel channel = ch;
                 EventLoop loop = loops[accepted.getAndIncrement() % loops.length];
                 loop.execute(() -> new Session(loop, channel));
+            }
+        }
+
+        /** The next client, or null. Without a free descriptor, the door closes. */
+        private SocketChannel next(SelectionKey door) {
+            try {
+                return listener.accept();
+            } catch (IOException e) {
+                door.interestOps(0);
+                loops[0].after(100, () -> {
+                    if (door.isValid()) {            // the server may have stopped
+                        door.interestOps(SelectionKey.OP_ACCEPT);
+                    }
+                });
+                return null;
             }
         }
 

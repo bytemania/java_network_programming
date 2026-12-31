@@ -178,12 +178,7 @@ public class NioHttpServer implements Runnable, AutoCloseable {
                 selector.select(key -> handle(key, false), 100);
                 long now = System.nanoTime();
                 if (now - nextSweep >= 0) {
-                    for (SelectionKey key : selector.keys()) {
-                        if (key.isValid() && key.attachment() instanceof Connection c
-                                && now - c.deadline > 0) {
-                            handle(key, true);
-                        }
-                    }
+                    sweep(now);
                     nextSweep = now + 100_000_000;
                 }
             }
@@ -204,12 +199,25 @@ public class NioHttpServer implements Runnable, AutoCloseable {
         }
     }
 
+    private void sweep(long now) {
+        for (SelectionKey key : selector.keys()) {
+            if (!key.isValid()) {
+                continue;
+            }
+            if (!(key.attachment() instanceof Connection c)) {
+                key.interestOps(SelectionKey.OP_ACCEPT);
+            } else if (now - c.deadline > 0) {
+                handle(key, true);
+            }
+        }
+    }
+
     /** An exception ends one connection, never the loop. */
     private void handle(SelectionKey key, boolean expired) {
         Connection c = (Connection) key.attachment();
         try {
             if (c == null) {
-                accept();
+                accept(key);
             } else if (expired) {
                 c.expired();
             } else {
@@ -222,15 +230,25 @@ public class NioHttpServer implements Runnable, AutoCloseable {
         }
     }
 
-    private void accept() throws IOException {
+    private void accept(SelectionKey door) throws IOException {
         SocketChannel ch;
-        while ((ch = listener.accept()) != null) {
+        while ((ch = next(door)) != null) {
             if (connections >= SocketHttpServer.MAX_CONNECTIONS) {
                 ch.close();
             } else {
                 open.add(new Connection(ch));
                 connections++;
             }
+        }
+    }
+
+    /** The next client, or null. Without a free descriptor, the door closes. */
+    private SocketChannel next(SelectionKey door) {
+        try {
+            return listener.accept();
+        } catch (IOException e) {
+            door.interestOps(0);                 // the next sweep opens it again
+            return null;
         }
     }
 

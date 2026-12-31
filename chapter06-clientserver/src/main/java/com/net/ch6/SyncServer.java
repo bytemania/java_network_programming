@@ -13,6 +13,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.LockSupport;
 import org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters;
 
 /** A blocking server. The executor decides which thread serves a connection. */
@@ -50,8 +51,8 @@ public class SyncServer {
                 } catch (RejectedExecutionException e) {
                     refuse(s);
                 }
-            } catch (IOException e) {
-                // the listener was closed, or one accept failed
+            } catch (IOException e) {        // closed, or no descriptor is free
+                LockSupport.parkNanos(100_000_000);
             }
         }
     }

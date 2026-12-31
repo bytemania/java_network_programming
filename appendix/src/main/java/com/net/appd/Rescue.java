@@ -33,7 +33,11 @@ public class Rescue {
             stream.onEvent(e -> events.incrementAndGet());
             stream.onEvent("jdk.ThreadDump", e -> dump.set(e.getString("result")));
             stream.startAsync();
-            stream.awaitTermination(Duration.ofSeconds(3));  // nobody writes any more
+            int before;
+            do {                                             // until nothing comes
+                before = events.get();
+                stream.awaitTermination(Duration.ofSeconds(5));
+            } while (events.get() > before);
         }
         Files.writeString(Path.of(args[1]), dump.get());
         IO.println(events + " events, last dump: "

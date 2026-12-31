@@ -202,6 +202,7 @@ Shell demos:
     ./appendix/scripts/demo-rescue.sh
     ./appendix/scripts/demo-jfr-security.sh
     ./appendix/scripts/demo-jfr-server.sh
+    ./appendix/scripts/demo-three-reads.sh
     ./appendix/scripts/demo-tda.sh
     ./appendix/scripts/demo-socket-http-server.sh
     ./appendix/scripts/demo-nio-http-server.sh

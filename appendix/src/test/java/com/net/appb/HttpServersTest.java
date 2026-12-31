@@ -40,7 +40,7 @@ class HttpServersTest {
 
     static {
         String[] table = {
-            "GET, then close=200", "HEAD=200", "three requests at once=200 200 200",
+            "GET, then close=200", "HEAD=200", "three requests together=200 200 200",
             "HEAD /echo, then GET=405 200", "absolute URL=200", "HTTP/1.0 without Host=200",
             "no such file=404", "/../secret.txt=404", "/%2e%2e/secret.txt=404",
             "//etc/passwd=404", "link out of the root=404", "/.env=404",
