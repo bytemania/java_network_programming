@@ -25,7 +25,7 @@ There is no separate lint task; `javac` runs with `-Xlint:all`.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main`/`master` only, on macOS runners (some programs behave differently on Linux): `./gradlew build`, then every `*/scripts/demo-*.sh` through `.github/scripts/run-demos.sh`, which skips the two Docker demos.
+`.github/workflows/ci.yml` runs on pushes to `main`/`master` only, on Intel macOS runners (some programs behave differently on Linux): `./gradlew build`, then every `*/scripts/demo-*.sh` through `.github/scripts/run-demos.sh`, which skips the two Docker demos.
 
 ## Adding a chapter
 

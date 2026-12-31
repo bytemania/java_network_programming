@@ -1,5 +1,6 @@
 # Builds, tests and runs the code of the book, on pushes to the main branch only.
-# macOS: the book was tested there, and some programs behave differently on Linux.
+# macOS: the book was tested there, and some programs behave differently on Linux. Intel,
+# because GitHub could not supply an Arm runner (macos-latest) on the first runs.
 name: CI
 
 on:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   build:
     name: Build and tests
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -36,7 +37,7 @@ jobs:
   demos:
     name: Demo scripts
     needs: build
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
