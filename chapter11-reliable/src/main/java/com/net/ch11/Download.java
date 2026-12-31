@@ -5,6 +5,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.net.InetAddress;
+import java.net.ProtocolException;
 import java.net.Socket;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,6 +16,7 @@ import java.util.Random;
 public class Download {
 
     static final int SIZE = 1_000_000;
+    static final int LIMIT = 10_000_000;             // no larger file, please
 
     static void main() throws IOException {
         run("from the start", false, false);
@@ -36,14 +38,18 @@ public class Download {
                 if (!resume) {
                     Files.write(part, new byte[0]);
                 }
-                done = fetch(desk.listener.getLocalPort(), part, hash);
+                try {
+                    done = fetch(desk.listener.getLocalPort(), part, hash);
+                } catch (IOException e) {
+                    // for example a reset: keep what we have, and come again
+                }
                 if (++tries == 2 && change) {
                     desk.file = Arrays.copyOf(first, SIZE - 1);  // new
                 }
             }
             boolean right = Arrays.equals(Files.readAllBytes(part), desk.file);
             IO.println("%-23s %2d tries, %9d bytes sent, file is right: %b".formatted(
-                    name, tries, desk.sent, right));
+                    name, tries, desk.sent.get(), right));
         } finally {
             Files.delete(part);
         }
@@ -58,17 +64,26 @@ public class Download {
             out.write(hash);
             out.writeLong(file.length());
             DataInputStream in = new DataInputStream(s.getInputStream());
-            in.readFully(hash);                      // which file is it now?
+            byte[] now = new byte[FileDesk.HASH];
+            in.readFully(now);                       // which file is it now?
             long size = in.readLong();
             long offset = in.readLong();
+            long mine = Arrays.equals(now, hash) ? file.length() : 0;
+            if (offset < 0 || offset > mine || offset > size || size > LIMIT) {
+                throw new ProtocolException(size + " bytes, from " + offset);
+            }
             file.setLength(offset);                  // 0 if it is another file
             file.seek(offset);
+            System.arraycopy(now, 0, hash, 0, hash.length);
             byte[] buffer = new byte[8_192];
-            for (int n; (n = in.read(buffer)) > 0; ) {
+            long left = size - offset;
+            while (left > 0) {
+                int n = in.read(buffer, 0, (int) Math.min(buffer.length, left));
+                if (n < 0) {
+                    return false;                    // broken: come again
+                }
                 file.write(buffer, 0, n);
-            }
-            if (file.length() < size) {
-                return false;                        // broken: come again
+                left -= n;
             }
         }
         if (!Arrays.equals(FileDesk.sha256(Files.readAllBytes(part)), hash)) {

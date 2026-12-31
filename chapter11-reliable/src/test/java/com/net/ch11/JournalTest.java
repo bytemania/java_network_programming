@@ -54,13 +54,25 @@ class JournalTest {
     }
 
     @Test
-    void aDamagedLastRecordIsATornEndAndIsCutOff() throws IOException {
+    void aDamagedLastRecordThatIsCompleteIsRefusedToo() throws IOException {
         Path path = folder.resolve("desk.journal");
         write(path, 1001, 1002);
         damage(path, 1);
 
-        assertThat(read(path)).containsOnlyKeys(1001L);
-        assertThat(Files.size(path)).isEqualTo(Journal.RECORD);
+        assertThatThrownBy(() -> read(path))
+                .hasMessage("damaged record at byte " + Journal.RECORD);
+        assertThat(Files.size(path)).isEqualTo(2 * Journal.RECORD);
+    }
+
+    /** Within one JVM the lock is refused with an exception; another program gets null. */
+    @Test
+    void aJournalThatIsOpenCannotBeOpenedAgain() throws IOException {
+        Path path = folder.resolve("desk.journal");
+        try (Journal _ = new Journal(path)) {
+            assertThatThrownBy(() -> new Journal(path))
+                    .isInstanceOf(java.nio.channels.OverlappingFileLockException.class);
+        }
+        new Journal(path).close();                           // free again
     }
 
     /** Changes one byte of the cents of this record. */

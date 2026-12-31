@@ -11,6 +11,7 @@ public class OutboxTest {
         Path java = Path.of(System.getProperty("java.home"), "bin", "java");
         Path folder = Files.createTempDirectory("outbox");
         Outbox box = new Outbox(folder);
+        Files.createFile(folder.resolve("1000.pay"));    // empty: no payment
         box.add(1001, 320);
         box.add(1002, -5);                               // no desk accepts this
         box.add(1003, 450);
@@ -26,7 +27,7 @@ public class OutboxTest {
             }
         }
         try (Stream<Path> files = Files.list(folder)) {
-            for (Path file : files.toList()) {
+            for (Path file : files.sorted().toList()) {
                 IO.println("left in the folder: " + file.getFileName());
                 Files.delete(file);
             }

@@ -20,23 +20,21 @@ class Journal implements AutoCloseable {
     Journal(Path path) throws IOException {
         file = FileChannel.open(path, StandardOpenOption.CREATE,
                 StandardOpenOption.READ, StandardOpenOption.WRITE);
+        if (file.tryLock() == null) {
+            file.close();
+            throw new IOException("another program uses " + path);
+        }
     }
 
-    /**
-     * Reads the good records, and cuts off a torn end. A damaged record with a good one behind
-     * it is something else: nothing is cut, and the journal is refused.
-     */
+    /** Reads the records, and cuts off a last one that is not complete. */
     Map<Long, Integer> readAll() throws IOException {
         Map<Long, Integer> payments = new LinkedHashMap<>();
         ByteBuffer b = ByteBuffer.allocate(RECORD);
         long good = 0;
         file.position(0);
         while (fill(file, b.clear())) {
-            if (!intact(b)) {
-                if (intactRecordFollows(b)) {
-                    throw new IOException("damaged record at byte " + good);
-                }
-                break;
+            if (b.getInt(12) != crc(b)) {        // cut nothing: ask a person
+                throw new IOException("damaged record at byte " + good);
             }
             payments.put(b.getLong(0), b.getInt(8));
             good += RECORD;
@@ -44,19 +42,6 @@ class Journal implements AutoCloseable {
         file.truncate(good);
         file.position(good);
         return payments;
-    }
-
-    private boolean intactRecordFollows(ByteBuffer b) throws IOException {
-        while (fill(file, b.clear())) {
-            if (intact(b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean intact(ByteBuffer b) {
-        return b.getInt(12) == crc(b);
     }
 
     /** A read may give fewer bytes than asked: false only if the file ends first. */

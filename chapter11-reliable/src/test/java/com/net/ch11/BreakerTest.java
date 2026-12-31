@@ -58,6 +58,16 @@ class BreakerTest {
         assertThat(breaker.allows()).isTrue();
     }
 
+    @Test
+    void aLateFailureDoesNotStartThePauseAgain() {
+        fail(3);
+        now.set(1_500);
+        fail(1);                                             // an old request
+        now.set(2_000);
+
+        assertThat(breaker.allows()).isTrue();
+    }
+
     /** The rule of the book: without a report, the breaker never leaves HALF_OPEN. */
     @Test
     void aTestThatNeverReportsBlocksForEver() {

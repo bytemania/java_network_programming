@@ -53,6 +53,21 @@ class OutboxFolderTest {
         }
     }
 
+    @Test
+    void aFileThatIsNotAPaymentIsPutAsideAndTheOthersAreSent() throws IOException {
+        Outbox box = new Outbox(folder);
+        Files.createFile(folder.resolve("1000.pay"));        // empty
+        Files.write(folder.resolve("abc.pay"), new byte[4]); // no number
+        box.add(1001, 320);
+
+        try (CashDesk desk = new OnceDesk(0)) {
+            box.sendAll(desk.port(), false);
+
+            assertThat(desk.charged()).isEqualTo(320);
+        }
+        assertThat(names()).containsExactly("1000.failed", "abc.failed");
+    }
+
     private List<String> names() throws IOException {
         try (Stream<Path> files = Files.list(folder)) {
             return files.map(f -> f.getFileName().toString()).sorted().toList();

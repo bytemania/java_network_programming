@@ -17,16 +17,12 @@ class JournalDesk extends CashDesk {
     private boolean stopped;                         // a record could not be written
 
     JournalDesk(Path path, String crash) throws IOException {
-        super(0);
+        Journal file = new Journal(path);
         this.path = path;
         this.crash = crash;
-        try {
-            journal = new Journal(path);
-            payments = journal.readAll();
-        } catch (IOException e) {
-            close();                                 // no desk without its memory
-            throw e;
-        }
+        journal = file;
+        payments = file.readAll();                   // first the memory
+        super(0);                                    // and only then the clients
     }
 
     @Override
@@ -52,6 +48,13 @@ class JournalDesk extends CashDesk {
         }
         crashIf("after");
         return number;                               // the receipt
+    }
+
+    /** Not in the book: also gives up the file and its lock. */
+    @Override
+    public void close() throws IOException {
+        super.close();
+        journal.close();
     }
 
     /** No more payments: the next start reads the journal and cuts off what is broken. */

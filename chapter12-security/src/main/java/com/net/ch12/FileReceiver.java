@@ -21,7 +21,11 @@ final class FileReceiver {
     /** Writes to file + ".part" and renames it only when size, hash and end are right. */
     static void receive(Channel channel, Path file, long limit)
             throws IOException, GeneralSecurityException {
-        long size = ByteBuffer.wrap(next(channel)).getLong();
+        byte[] head = next(channel);
+        if (head.length != Long.BYTES) {
+            throw new ProtocolException("this is not a size");
+        }
+        long size = ByteBuffer.wrap(head).getLong();
         if (size < 0 || size > limit) {
             throw new ProtocolException("a file of " + size + " bytes");
         }
@@ -31,10 +35,11 @@ final class FileReceiver {
             long left = size;
             while (left > 0) {
                 byte[] piece = next(channel);
-                left -= piece.length;
-                if (left < 0) {
-                    throw new ProtocolException("more than the announced size");
+                if (piece.length == 0 || piece.length > left) {
+                    throw new ProtocolException("a piece of " + piece.length
+                            + " bytes, but " + left + " are missing");
                 }
+                left -= piece.length;
                 sha.update(piece, 0, piece.length);
                 out.write(piece);
             }

@@ -54,4 +54,13 @@ class FieldsTest {
         assertThatThrownBy(() -> Fields.read(HEX.parseHex(bytes), Fields.NEW))
                 .isInstanceOf(ProtocolException.class).hasMessage(why);
     }
+
+    @Test
+    void refusesATextThatIsNotUtf8() {
+        byte[] bad = {Fields.TEA, 2, (byte) 0xc3, 0x28};
+
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> Fields.read(bad, Fields.NEW))
+                .isInstanceOf(java.net.ProtocolException.class)
+                .hasMessage("a text is not UTF-8");
+    }
 }

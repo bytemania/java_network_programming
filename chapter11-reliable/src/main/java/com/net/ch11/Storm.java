@@ -37,7 +37,7 @@ public class Storm {
             if (desk.charged() == PAYMENTS) {
                 return 0;
             }
-            if (seed <= 3) {
+            if (seed <= 3 || desk instanceof OnceDesk) {     // else too many
                 IO.println("seed %d, %s: %d payments, %d cents taken".formatted(seed,
                         desk.getClass().getSimpleName(), PAYMENTS, desk.charged()));
             }

@@ -4,6 +4,7 @@ import java.io.ByteArrayOutputStream;
 import java.net.ProtocolException;
 import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Map;
@@ -62,7 +63,8 @@ public class Fields {
                 byte[] value = new byte[b.get() & 0xff];
                 b.get(value);
                 if (known.contains(number)) {
-                    String text = new String(value, StandardCharsets.UTF_8);
+                    String text = StandardCharsets.UTF_8.newDecoder()
+                            .decode(ByteBuffer.wrap(value)).toString();
                     if (fields.put(number, text) != null) {
                         throw new ProtocolException("field " + number + " twice");
                     }
@@ -72,6 +74,8 @@ public class Fields {
             }
         } catch (BufferUnderflowException e) {
             throw new ProtocolException("message is cut off");
+        } catch (CharacterCodingException e) {
+            throw new ProtocolException("a text is not UTF-8");
         }
         return fields;
     }

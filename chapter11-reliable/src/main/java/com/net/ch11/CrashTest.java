@@ -14,7 +14,9 @@ public class CrashTest {
             IO.println("crash: " + crash);
             tryToPay(file, crash);                   // this desk crashes
             tryToPay(file, "never");                 // the next one does not
-            IO.println("  in the file: " + new Journal(file).readAll());
+            try (Journal journal = new Journal(file)) {
+                IO.println("  in the file: " + journal.readAll());
+            }
             Files.delete(file);
         }
     }

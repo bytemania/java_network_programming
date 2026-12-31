@@ -9,6 +9,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 
 /** Has a limited number of places, and an alarm clock for each connection. */
 final class GuardedServer implements AutoCloseable {
@@ -29,17 +30,17 @@ final class GuardedServer implements AutoCloseable {
     }
 
     private void accept() {
-        try {
-            while (true) {
+        while (!listener.isClosed()) {
+            try {
                 Socket s = listener.accept();
                 if (places.tryAcquire()) {
                     Thread.ofVirtual().start(() -> serve(s));
                 } else {
                     s.close();                           // full: say so at once
                 }
+            } catch (IOException e) {                    // no descriptor is free
+                LockSupport.parkNanos(100_000_000);      // wait 0.1 s, then go on
             }
-        } catch (IOException e) {
-            // closed
         }
     }
 

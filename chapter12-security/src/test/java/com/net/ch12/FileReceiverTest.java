@@ -95,9 +95,19 @@ class FileReceiverTest {
         assertThatThrownBy(() -> receive(channel -> {
             channel.send(size(4));
             channel.send(CONTENT);
-        }, 100)).hasMessage("more than the announced size");
+        }, 100)).hasMessage("a piece of 5 bytes, but 4 are missing");
 
         assertThat(folder.resolve("file")).doesNotExist();
+    }
+
+    @Test
+    void refusesABadSizeHeaderAndAnEmptyPiece() {
+        assertThatThrownBy(() -> receive(channel -> channel.send(new byte[3]), 100))
+                .isInstanceOf(ProtocolException.class).hasMessage("this is not a size");
+        assertThatThrownBy(() -> receive(channel -> {
+            channel.send(size(4));
+            channel.send(new byte[0]);
+        }, 100)).hasMessage("a piece of 0 bytes, but 4 are missing");
     }
 
     @Test

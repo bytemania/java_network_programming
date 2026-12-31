@@ -35,6 +35,34 @@ class DownloadTest {
     }
 
     @Test
+    void refusesAPositionThatItDoesNotHaveAndAHugeSize(@TempDir Path folder)
+            throws Exception {
+        for (long[] answer : new long[][] {{10, 5}, {Download.LIMIT + 1, 0}, {10, -1}}) {
+            var loopback = java.net.InetAddress.getLoopbackAddress();
+            try (var listener = new java.net.ServerSocket(0, 1, loopback)) {
+                Thread desk = Thread.ofVirtual().start(() -> {
+                    try (var s = listener.accept()) {
+                        s.getInputStream().readNBytes(FileDesk.HASH + 8);
+                        var out = new java.io.DataOutputStream(s.getOutputStream());
+                        out.write(new byte[FileDesk.HASH]);
+                        out.writeLong(answer[0]);
+                        out.writeLong(answer[1]);
+                    } catch (java.io.IOException e) {
+                        throw new java.io.UncheckedIOException(e);
+                    }
+                });
+                Path part = folder.resolve("file.part");
+
+                org.assertj.core.api.Assertions.assertThatThrownBy(() -> Download.fetch(
+                        listener.getLocalPort(), part, new byte[FileDesk.HASH]))
+                        .isInstanceOf(java.net.ProtocolException.class);
+                assertThat(part).isEmptyFile();
+                desk.join();
+            }
+        }
+    }
+
+    @Test
     void aWrongBeginningIsFoundByTheHashAndThrownAway(@TempDir Path folder)
             throws IOException {
         byte[] file = "0123456789".getBytes();

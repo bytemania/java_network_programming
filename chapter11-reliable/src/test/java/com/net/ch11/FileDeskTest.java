@@ -55,19 +55,21 @@ class FileDeskTest {
             assertThat(ask(desk, FileDesk.sha256(FILE), 9).bytes()).asString()
                     .isEqualTo("9");
 
-            assertThat(desk.sent).isEqualTo(4);
+            assertThat(desk.sent).hasValue(4);
         }
     }
 
     @Test
-    void aSilentClientIsDroppedAndTheNextOneIsServed() throws IOException {
+    void aSilentClientDoesNotBlockOthersAndIsDroppedAtTheDeadline() throws IOException {
         try (FileDesk desk = new FileDesk(FILE, () -> 100);
                 Socket silent = new Socket(InetAddress.getLoopbackAddress(),
                         desk.listener.getLocalPort())) {
-            silent.setSoTimeout(FileDesk.TIMEOUT + 5_000);
+            silent.setSoTimeout((int) FileDesk.DEADLINE.toMillis() + 5_000);
+            long start = System.nanoTime();
 
-            assertThat(silent.getInputStream().read()).isEqualTo(-1);
             assertThat(ask(desk, FileDesk.sha256(FILE), 0).bytes()).isEqualTo(FILE);
+            assertThat(System.nanoTime() - start).isLessThan(FileDesk.DEADLINE.toNanos() / 2);
+            assertThat(silent.getInputStream().read()).isEqualTo(-1);
         }
     }
 

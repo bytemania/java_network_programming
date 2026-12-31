@@ -1,6 +1,7 @@
 package com.net.ch11;
 
 import java.io.IOException;
+import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,24 +29,32 @@ class Outbox {
     /** Sends everything that waits. Can be called again and again. */
     void sendAll(int port, boolean crash) throws IOException {
         for (Path file : waiting()) {
-            String name = file.getFileName().toString();
-            long number = Long.parseLong(name.replace(".pay", ""));
-            int cents = ByteBuffer.wrap(Files.readAllBytes(file)).getInt();
+            String name = file.getFileName().toString().replace(".pay", "");
             try {
+                long number = Long.parseLong(name);
+                int cents = ByteBuffer.wrap(Files.readAllBytes(file)).getInt();
                 long receipt = UnknownResult.pay(port, number, cents, 1_000);
                 IO.println("  " + number + ": receipt " + receipt);
                 if (crash) {
                     Runtime.getRuntime().halt(1);        // the file is still there
                 }
                 if (receipt == CashDesk.REFUSED) {       // do not ask again
-                    Files.move(file, folder.resolve(number + ".failed"));
+                    putAside(file, name);
                 } else {
                     Files.delete(file);
                 }
+            } catch (NumberFormatException | BufferUnderflowException e) {
+                IO.println("  " + name + ": not a payment");
+                putAside(file, name);
             } catch (IOException e) {
-                IO.println("  " + number + ": unknown, stays in the box");
+                IO.println("  " + name + ": unknown, stays in the box");
             }
         }
+    }
+
+    private void putAside(Path file, String name) throws IOException {
+        Files.move(file, folder.resolve(name + ".failed"),
+                StandardCopyOption.REPLACE_EXISTING);
     }
 
     /** The payments in the box, in the order of their file names. */

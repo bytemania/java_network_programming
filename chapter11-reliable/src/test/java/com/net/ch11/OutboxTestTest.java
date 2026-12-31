@@ -29,6 +29,7 @@ class OutboxTestTest {
                 "  still waiting: 3, cents taken: 320",
                 "sender starts (normal)",
                 "  still waiting: 0, cents taken: 770",
+                "left in the folder: 1000.failed",
                 "left in the folder: 1002.failed");
     }
 }

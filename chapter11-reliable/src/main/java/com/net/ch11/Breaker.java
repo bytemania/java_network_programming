@@ -37,6 +37,9 @@ class Breaker {
 
     /** Opens after the limit of failures in a row, or when the test request fails. */
     synchronized void failure() {
+        if (state == State.OPEN) {
+            return;                                  // an old request reports late
+        }
         failures++;
         if (state == State.HALF_OPEN || failures >= limit) {
             state = State.OPEN;
