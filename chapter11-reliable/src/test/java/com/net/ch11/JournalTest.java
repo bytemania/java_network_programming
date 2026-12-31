@@ -1,6 +1,7 @@
 package com.net.ch11;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -42,16 +43,31 @@ class JournalTest {
     }
 
     @Test
-    void aWrongChecksumEndsTheReading() throws IOException {
+    void aDamagedRecordWithGoodOnesBehindItIsRefusedAndNothingIsCut() throws IOException {
         Path path = folder.resolve("desk.journal");
         write(path, 1001, 1002, 1003);
-        byte[] bytes = Files.readAllBytes(path);
-        bytes[Journal.RECORD + 11]++;                        // the cents of 1002
-        Files.write(path, bytes);
+        damage(path, 1);
 
-        // 1003 is lost too: nothing behind a bad record is read
+        assertThatThrownBy(() -> read(path)).isInstanceOf(IOException.class)
+                .hasMessage("damaged record at byte " + Journal.RECORD);
+        assertThat(Files.size(path)).isEqualTo(3 * Journal.RECORD);
+    }
+
+    @Test
+    void aDamagedLastRecordIsATornEndAndIsCutOff() throws IOException {
+        Path path = folder.resolve("desk.journal");
+        write(path, 1001, 1002);
+        damage(path, 1);
+
         assertThat(read(path)).containsOnlyKeys(1001L);
         assertThat(Files.size(path)).isEqualTo(Journal.RECORD);
+    }
+
+    /** Changes one byte of the cents of this record. */
+    private static void damage(Path path, int record) throws IOException {
+        byte[] bytes = Files.readAllBytes(path);
+        bytes[record * Journal.RECORD + 11]++;
+        Files.write(path, bytes);
     }
 
     @Test

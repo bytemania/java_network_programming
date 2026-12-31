@@ -95,7 +95,8 @@ class HeartbeatClientTest {
                 }
             });
             try (HeartbeatClient c = client(listener)) {
-                awaitTrue(() -> !c.isOpen());
+                awaitTrue(() -> logged("server declared dead"));
+                assertThat(c.isOpen()).isFalse();
 
                 assertThat(c.isOpen()).isFalse();
                 assertThat(logged("nothing received for 400 ms: server declared dead"))
@@ -116,7 +117,8 @@ class HeartbeatClientTest {
                 }
             });
             try (HeartbeatClient c = client(listener)) {
-                awaitTrue(() -> !c.isOpen());
+                awaitTrue(() -> logged("connection lost"));
+                assertThat(c.isOpen()).isFalse();
 
                 assertThat(log.stream().filter(l -> l.contains("connection lost")))
                         .hasSize(1);

@@ -7,19 +7,21 @@ public class RetryBudget {
 
     static final int REQUESTS = 100_000, TRIES = 3;
 
-    private double coins = 10;
+    private static final int COIN = 10, FULL = 10 * COIN;
+
+    private int tenths = FULL;                       // whole numbers: ten tenths are one coin
 
     /** A normal request: it saves a tenth of a coin, up to ten coins. */
     void request() {
-        coins = Math.min(10, coins + 0.1);
+        tenths = Math.min(FULL, tenths + 1);
     }
 
     /** Takes one coin, if there is one. */
     boolean mayRetry() {
-        if (coins < 1) {
+        if (tenths < COIN) {
             return false;
         }
-        coins--;
+        tenths -= COIN;
         return true;
     }
 

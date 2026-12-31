@@ -12,19 +12,28 @@ class JournalDesk extends CashDesk {
 
     private final Path path;
     private final String crash;
-    private final Journal journal;
+    final Journal journal;
     private final Map<Long, Integer> payments;
+    private boolean stopped;                         // a record could not be written
 
     JournalDesk(Path path, String crash) throws IOException {
         super(0);
         this.path = path;
         this.crash = crash;
-        journal = new Journal(path);
-        payments = journal.readAll();
+        try {
+            journal = new Journal(path);
+            payments = journal.readAll();
+        } catch (IOException e) {
+            close();                                 // no desk without its memory
+            throw e;
+        }
     }
 
     @Override
     synchronized long pay(long number, int cents) throws IOException {
+        if (stopped) {
+            throw new IOException("the desk has stopped");
+        }
         crashIf("before");
         if (!payments.containsKey(number)) {
             if (crash.equals("half")) {              // the power fails while writing
@@ -33,11 +42,22 @@ class JournalDesk extends CashDesk {
                         StandardOpenOption.APPEND);
             }
             crashIf("half");
-            journal.append(number, cents);           // this is the payment
+            try {
+                journal.append(number, cents);       // this is the payment
+            } catch (IOException e) {
+                stop();                              // never write behind a broken record
+                throw e;
+            }
             payments.put(number, cents);
         }
         crashIf("after");
         return number;                               // the receipt
+    }
+
+    /** No more payments: the next start reads the journal and cuts off what is broken. */
+    private void stop() throws IOException {
+        stopped = true;
+        close();
     }
 
     /** Ends the JVM at once, if this is the place where it shall crash. */

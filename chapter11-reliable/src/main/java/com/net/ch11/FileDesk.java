@@ -15,6 +15,7 @@ import java.util.function.IntSupplier;
 class FileDesk implements AutoCloseable {
 
     static final int HASH = 32;
+    static final int TIMEOUT = 5_000;                // for one read, in ms
 
     final ServerSocket listener =
             new ServerSocket(0, 50, InetAddress.getLoopbackAddress());
@@ -32,6 +33,7 @@ class FileDesk implements AutoCloseable {
     private void serve() {
         while (!listener.isClosed()) {
             try (Socket s = listener.accept()) {
+                s.setSoTimeout(TIMEOUT);             // a silent client blocks all others
                 DataInputStream in = new DataInputStream(s.getInputStream());
                 byte[] wanted = in.readNBytes(HASH);
                 long offset = in.readLong();

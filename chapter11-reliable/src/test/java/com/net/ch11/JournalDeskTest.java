@@ -35,6 +35,19 @@ class JournalDeskTest {
         assertThat(Files.size(file)).isEqualTo(Journal.RECORD);
     }
 
+    @Test
+    void stopsAfterARecordThatCouldNotBeWritten() throws IOException {
+        try (JournalDesk desk = new JournalDesk(folder.resolve("desk.journal"), "never")) {
+            desk.pay(1001, 320);
+            desk.journal.close();                            // the next append fails
+
+            assertThatThrownBy(() -> desk.pay(1002, 320)).isInstanceOf(IOException.class);
+            assertThatThrownBy(() -> desk.pay(1001, 320)).hasMessage("the desk has stopped");
+            assertThatThrownBy(() -> UnknownResult.pay(desk.port(), 1003, 320, 1_000))
+                    .isInstanceOf(IOException.class);
+        }
+    }
+
     /** A real process, ended with halt. Is the payment in the file afterwards? */
     @ParameterizedTest
     @CsvSource({"before, 0", "half, 9", "after, 16"})

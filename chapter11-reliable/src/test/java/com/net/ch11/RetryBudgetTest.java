@@ -32,8 +32,7 @@ class RetryBudgetTest {
             budget.request();
         }
         assertThat(budget.mayRetry()).isFalse();
-        budget.request();
-        budget.request();                  // ten tenths are a little less than one, as a double
+        budget.request();                                    // the tenth one
         assertThat(budget.mayRetry()).isTrue();
     }
 
