@@ -23,6 +23,7 @@ Notes (LaTeX): `../tex/java_network_programming`. One module is added per chapte
     chapter09-debugging/         Chapter 9: Debugging and Observing Network Programs (package com.net.ch9)
     chapter10-interop/           Chapter 10: Network Interoperability (package com.net.ch10)
     chapter11-reliable/          Chapter 11: Reliable Requests (package com.net.ch11)
+    chapter12-security/          Chapter 12: Network Security with Bouncy Castle (package com.net.ch12)
     appendix/                    Appendix A: environment check (script); Appendix B: a small HTTP server with sockets and with NIO (package com.net.appb); Flight Recorder (package com.net.appd)
       scripts/                   shell demos for kernel buffers and the receive window
 
@@ -177,6 +178,22 @@ Shell demos:
     ./chapter11-reliable/scripts/demo-breaker.sh
     ./chapter11-reliable/scripts/demo-download.sh
     ./chapter11-reliable/scripts/demo-storm.sh
+    ./chapter12-security/scripts/demo-length-leak.sh
+    ./chapter12-security/scripts/demo-timing-leak.sh
+    ./chapter12-security/scripts/demo-slow-attack.sh
+    ./chapter12-security/scripts/demo-nonce-reuse.sh
+    ./chapter12-security/scripts/demo-frame-attacks.sh
+    ./chapter12-security/scripts/demo-first-key.sh
+    ./chapter12-security/scripts/demo-man-in-the-middle.sh
+    ./chapter12-security/scripts/demo-random-numbers.sh
+    ./chapter12-security/scripts/demo-channel.sh
+    ./chapter12-security/scripts/demo-channel-attacks.sh
+    ./chapter12-security/scripts/demo-file-transfer.sh
+    ./chapter12-security/scripts/demo-channel-speed.sh
+    ./chapter12-security/scripts/demo-handshake-cost.sh
+    ./chapter12-security/scripts/demo-signature-cost.sh
+    ./chapter12-security/scripts/demo-test-vectors.sh
+    ./chapter12-security/scripts/demo-cross-check.sh
     ./appendix/scripts/check-environment.sh
     ./appendix/scripts/demo-hang-report.sh
     ./appendix/scripts/demo-hang-forever.sh
