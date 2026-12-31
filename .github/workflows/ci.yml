@@ -1,0 +1,57 @@
+# Builds, tests and runs the code of the book, on pushes to the main branch only.
+# macOS: the book was tested there, and some programs behave differently on Linux.
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and tests
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Compile and test all modules
+        run: ./gradlew build --continue --console=plain
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-reports
+          path: "**/build/reports/tests"
+
+  demos:
+    name: Demo scripts
+    needs: build
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Compile
+        run: ./gradlew classes --console=plain
+      - name: Run every demo script
+        run: |
+          OPENSSL="$(brew --prefix openssl@3)/bin/openssl" .github/scripts/run-demos.sh
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: demo-logs
+          path: build/demo-logs
